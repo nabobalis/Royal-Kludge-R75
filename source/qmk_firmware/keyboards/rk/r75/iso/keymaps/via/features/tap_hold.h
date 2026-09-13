@@ -17,4 +17,3 @@ void td_tap_hold_reset(tap_dance_state_t *state, void *user_data);
 
 void safe_reset(tap_dance_state_t *state, void *user_data);
 void safe_clear(tap_dance_state_t *state, void *user_data);
-

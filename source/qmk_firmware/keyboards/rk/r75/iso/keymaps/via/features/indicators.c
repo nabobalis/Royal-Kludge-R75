@@ -19,13 +19,13 @@
     Tab   Q    W     E     R     T     Y     U     I     O     P      [       ]      \      PGUP
     49    48   47    46    45    44    43    42    41    40    39     38      37     36     6
 
-    CAPS  A    S     D     F     G     H     J     K     L     ;        '           ENTER   PGDN      
-    50    51   52    53    54    55    56    57    58    59    60       61          62      5      
+    CAPS  A    S     D     F     G     H     J     K     L     ;        '           ENTER   PGDN
+    50    51   52    53    54    55    56    57    58    59    60       61          62      5
 
-    SHIFT Z    X     C     V     B     N     M     ,     .     /        RSHIFT      UP         
-    75    74   73    72    71    70    69    68    67    66    65       64          63    
+    SHIFT Z    X     C     V     B     N     M     ,     .     /        RSHIFT      UP
+    75    74   73    72    71    70    69    68    67    66    65       64          63
 
-    LCTRL    WIN    ALT            SPACE                 ALT   FN       LEFT        DOWN    RIGHT        
+    LCTRL    WIN    ALT            SPACE                 ALT   FN       LEFT        DOWN    RIGHT
     76       77     78               79                  0     1        2           3       4
 */
 // clang-format on
@@ -41,13 +41,13 @@
     Tab   Q    W     E     R     T     Y     U     I     O     P      [       ]     ENTER   PGUP
     49    48   47    46    45    44    43    42    41    40    39     38      37     36     6
 
-    CAPS  A    S     D     F     G     H     J     K     L     ;        '           \      PGDN      
-    50    51   52    53    54    55    56    57    58    59    60       61          62      5      
+    CAPS  A    S     D     F     G     H     J     K     L     ;        '           \      PGDN
+    50    51   52    53    54    55    56    57    58    59    60       61          62      5
 
-    SHIFT  <>      Z    X     C     V    B    N     M     ,     .     /   RSHIFT   UP         
-    76     75    74   73    72    71    70    69    68    67    66    65     64      63    
+    SHIFT  <>      Z    X     C     V    B    N     M     ,     .     /   RSHIFT   UP
+    76     75    74   73    72    71    70    69    68    67    66    65     64      63
 
-    LCTRL    WIN    ALT            SPACE                 ALT   FN       LEFT        DOWN    RIGHT        
+    LCTRL    WIN    ALT            SPACE                 ALT   FN       LEFT        DOWN    RIGHT
     77       78     79               80                  0     1        2           3       4
 */
 // clang-format on
@@ -154,8 +154,8 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         };
         for (int i = 0; i < 13; i++) {
             RGB_MATRIX_INDICATOR_SET_COLOR(led_indexes[i], 0x00, 0x80, 0x80);
-        }        
-        
+        }
+
         const uint8_t led_indexesrgb[15] = {
             41,40,39,38,37,36,
             58,59,60,
@@ -182,10 +182,10 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 
         // highlight N as NKRO
         RGB_MATRIX_INDICATOR_SET_COLOR(69, 0xFF, 0x00, 0x00);
-        
+
         // highlight T as SnapTap
         RGB_MATRIX_INDICATOR_SET_COLOR(44, 0xFF, 0xA5, 0x00);
-        
+
         // highlight Q as reset
         RGB_MATRIX_INDICATOR_SET_COLOR(48, 0xFF, 0xFF, 0x00);
 
@@ -194,7 +194,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 
         // highlight S as SignalRGB
         RGB_MATRIX_INDICATOR_SET_COLOR(52, 0x00, 0xFF, 0x00);
-        
+
         // highlight O as OpenRGB
         RGB_MATRIX_INDICATOR_SET_COLOR(40, 0x00, 0xFF, 0xFF);
     }
@@ -208,7 +208,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         RGB_MATRIX_INDICATOR_SET_COLOR(28, 0xFF, 0x00, 0x00);
         //numpad
         const uint8_t led_indexesrgb[16] = {
-            29,30,31,32, 
+            29,30,31,32,
             42,41,40,39,
             57,58,59,60,
             68,67,66,65

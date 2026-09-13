@@ -10,10 +10,18 @@ via = json.loads(VIA_JSON.read_text())
 
 # Pinned QMK defaults the dynamic keymap to four layers. Keep keyboard.json
 # free of redundant dynamic-keymap metadata so `qmk lint` remains clean.
-assert "dynamic_keymap" not in keyboard, "remove redundant dynamic_keymap block; pinned QMK defaults to four layers"
+assert "dynamic_keymap" not in keyboard, (
+    "remove redundant dynamic_keymap block; pinned QMK defaults to four layers"
+)
 assert int(keyboard["usb"]["vid"], 16) == int(via["vendorId"], 16), "VID mismatch"
 assert int(keyboard["usb"]["pid"], 16) == int(via["productId"], 16), "PID mismatch"
-assert len(keyboard["matrix_pins"]["rows"]) == via["matrix"]["rows"], "matrix row mismatch"
-assert len(keyboard["matrix_pins"]["cols"]) == via["matrix"]["cols"], "matrix column mismatch"
+assert len(keyboard["matrix_pins"]["rows"]) == via["matrix"]["rows"], (
+    "matrix row mismatch"
+)
+assert len(keyboard["matrix_pins"]["cols"]) == via["matrix"]["cols"], (
+    "matrix column mismatch"
+)
 
-print("Metadata validation passed: QMK default 4 VIA layers, matching USB IDs and matrix dimensions.")
+print(
+    "Metadata validation passed: QMK default 4 VIA layers, matching USB IDs and matrix dimensions."
+)
