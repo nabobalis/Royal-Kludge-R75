@@ -41,7 +41,10 @@ jobs:
 
       - name: Lint keyboard
         working-directory: qmk_firmware
-        run: ~/.local/bin/qmk lint -kb rk/r75/ansi
+        # QMK upstream intentionally rejects in-tree keymaps named "via";
+        # this repository is an external overlay, so lint the keyboard/default
+        # keymap and validate the VIA keymap by compiling it below.
+        run: ~/.local/bin/qmk lint -kb rk/r75/ansi -km default
 
       - name: Build firmware
         working-directory: qmk_firmware
