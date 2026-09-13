@@ -33,9 +33,6 @@
             "driver": "spi_flash"
         }
     },
-    "dynamic_keymap": {
-        "layer_count": 4
-    },
     "processor": "WB32FQ95",
     "indicators": {
         "caps_lock": "C4",
