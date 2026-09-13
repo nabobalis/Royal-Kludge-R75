@@ -38,18 +38,6 @@ jobs:
         run: |
           mkdir -p qmk_firmware/keyboards/rk/r75
           cp -a r75/source/keyboards/rk/r75/ansi qmk_firmware/keyboards/rk/r75/ansi
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-
-          path = Path('qmk_firmware/keyboards/rk/r75/ansi/keyboard.json')
-          data = json.loads(path.read_text())
-          data['url'] = 'https://github.com/nabobalis/Royal-Kludge-R75'
-          data['dynamic_keymap']['layer_count'] = 5
-          data.setdefault('host', {}).setdefault('default', {})['nkro'] = True
-          data['usb'].pop('force_nkro', None)
-          path.write_text(json.dumps(data, indent=4) + '\n')
-          PY
 
       - name: Lint keyboard
         working-directory: qmk_firmware
