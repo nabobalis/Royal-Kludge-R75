@@ -9,7 +9,8 @@ void keyboard_pre_init_kb(void) {
     gpio_write_pin_high(LED_ENABLE_PIN);
 
     // Note: CAPS_LOCK is set in keyboard.json.
-    // Set up the Win Lock and Mac LEDs. High means off.
+    // These indicator pins are active-low. This firmware has no Mac layer, so
+    // the Mac indicator remains off; Win Lock reflects QMK's no_gui setting.
     gpio_set_pin_output(LED_WIN_LOCK_PIN);
     gpio_write_pin_high(LED_WIN_LOCK_PIN);
 
@@ -30,12 +31,11 @@ void suspend_wakeup_init_kb(void) {
 }
 
 void housekeeping_task_kb(void) {
-    // Control both LEDs based on the no_gui setting.
+    gpio_write_pin_high(LED_MAC_PIN);
+
     if (keymap_config.no_gui) {
-        gpio_write_pin_low(LED_MAC_PIN);
         gpio_write_pin_low(LED_WIN_LOCK_PIN);
     } else {
-        gpio_write_pin_high(LED_MAC_PIN);
         gpio_write_pin_high(LED_WIN_LOCK_PIN);
     }
 
