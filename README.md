@@ -10,12 +10,18 @@ This repository supports the ANSI/US layout only. ISO variants and OpenRGB/Signa
 - VIA support
 - ANSI/US layout
 - Rotary encoder support
-- NKRO
+- NKRO enabled by default with no key-accessible toggle
 - Standard QMK RGB Matrix effects
-- SOCD cleaning for WASD
+- SOCD cleaning for W/S and A/D using last-input priority
 - Protected bootloader reset and EEPROM clear actions
 
 USB VID:PID: `342d:e484`.
+
+## Layers
+
+The firmware uses five defined layers: Base, Fn, Maintenance, Numpad, and Config.
+
+See [`LAYERS.md`](LAYERS.md) for the exact key assignments and access combinations.
 
 ## Source
 
@@ -39,7 +45,7 @@ The firmware target is:
 qmk compile -j 0 -kb rk/r75/ansi -km via
 ```
 
-The QMK commit is pinned in `.github/workflows/build.yml` and `.github/workflows/release.yml` so updates are explicit and reviewable.
+The QMK commit and GitHub Actions revisions are pinned in `.github/workflows/build.yml` and `.github/workflows/release.yml` so updates are explicit and reviewable.
 
 ## Releases
 
@@ -51,7 +57,7 @@ The board uses the WB32 DFU bootloader. Flash only firmware built for the wired 
 
 ## Maintenance
 
-This fork includes fixes for QMK callback chaining and the RGB indicator queue definition. Compatibility with the pinned upstream QMK revision is checked by GitHub Actions.
+This fork includes fixes for QMK callback chaining, RGB indicator queue linkage, RGB indicator bounds, invalid/dead layer references, and stale layer definitions. Compatibility with the pinned upstream QMK revision is checked by GitHub Actions.
 
 ## Credits
 
