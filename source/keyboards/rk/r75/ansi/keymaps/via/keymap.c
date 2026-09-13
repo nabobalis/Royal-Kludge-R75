@@ -26,10 +26,13 @@ tap_dance_action_t tap_dance_actions[] = {
     [TD_CLEAR] = ACTION_TAP_DANCE_FN(safe_clear),
 };
 
-// NKRO is a fixed firmware policy for this keymap. This also overrides a stale
-// EEPROM value left by older firmware that allowed NKRO to be switched off.
+// NKRO is a fixed firmware policy for this keymap. Persist it once if older
+// firmware left an NKRO-off value in EEPROM; subsequent boots require no write.
 void keyboard_post_init_user(void) {
-    keymap_config.nkro = true;
+    if (!keymap_config.nkro) {
+        keymap_config.nkro = true;
+        eeconfig_update_keymap(&keymap_config);
+    }
 }
 
 // clang-format off
@@ -67,7 +70,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,            _______,  _______,
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,            _______,
-        KC_LCTL,  _______,  KC_LALT,                      _______,                                 _______,  _______,            _______,  _______,  _______
+        _______,  _______,  _______,                      _______,                                 _______,  _______,            _______,  _______,  _______
     ),
 
     [_CONFIG] = LAYOUT(
