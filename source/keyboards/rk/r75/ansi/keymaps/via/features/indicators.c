@@ -65,6 +65,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 
     switch (current_layer) {
         case _FN:
+            clear_led_range(led_min, led_max);
             highlight_fn_keys(led_min, led_max);
             break;
 
