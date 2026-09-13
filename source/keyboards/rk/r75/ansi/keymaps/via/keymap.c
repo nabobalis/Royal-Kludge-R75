@@ -26,6 +26,12 @@ tap_dance_action_t tap_dance_actions[] = {
     [TD_CLEAR] = ACTION_TAP_DANCE_FN(safe_clear),
 };
 
+// NKRO is a fixed firmware policy for this keymap. This also overrides a stale
+// EEPROM value left by older firmware that allowed NKRO to be switched off.
+void keyboard_post_init_user(void) {
+    keymap_config.nkro = true;
+}
+
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
@@ -86,6 +92,18 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 // clang-format on
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // Do not allow VIA or any remapped QMK Magic keycode to turn NKRO off.
+    switch (keycode) {
+        case QK_MAGIC_NKRO_OFF:
+        case QK_MAGIC_TOGGLE_NKRO:
+            return false;
+        case QK_MAGIC_NKRO_ON:
+            keymap_config.nkro = true;
+            return false;
+        default:
+            break;
+    }
+
     if (!process_socd_cleaner(keycode, record, &socd_v)) {
         return false;
     }
