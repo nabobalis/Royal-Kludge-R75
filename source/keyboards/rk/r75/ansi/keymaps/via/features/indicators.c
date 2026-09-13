@@ -34,12 +34,12 @@ static void fill_led_range(uint8_t led_min, uint8_t led_max, uint8_t r, uint8_t 
     }
 }
 
-static void highlight_fn_keys(void) {
-    HSV current_hsv = rgb_matrix_get_hsv();
+static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
+    hsv_t current_hsv = rgb_matrix_get_hsv();
     current_hsv.v = 255;
 
-    RGB current_rgb = hsv_to_rgb(current_hsv);
-    RGB highlight = get_complementary_color(current_rgb, false);
+    rgb_t current_rgb = hsv_to_rgb(current_hsv);
+    rgb_t highlight = get_complementary_color(current_rgb, false);
 
     // Number row 1 through = (LEDs 23 through 34).
     for (uint8_t i = 23; i <= 34; i++) {
@@ -57,7 +57,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     switch (current_layer) {
         case _FN:
             fill_led_range(led_min, led_max, 0xC0, 0x3D, 0x00);
-            highlight_fn_keys();
+            highlight_fn_keys(led_min, led_max);
             // Right Shift opens the configuration layer while Fn is held.
             RGB_MATRIX_INDICATOR_SET_COLOR(64, 0, 255, 255);
             // Right Alt opens the maintenance layer while Fn is held.
