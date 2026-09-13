@@ -1,0 +1,53 @@
+name: Release firmware
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout firmware
+        uses: actions/checkout@v4
+        with:
+          path: r75
+
+      - name: Checkout QMK
+        uses: actions/checkout@v4
+        with:
+          repository: qmk/qmk_firmware
+          ref: 08c662f286ddfd12a985f57b584b02eca5af0ae6
+          submodules: recursive
+          path: qmk_firmware
+
+      - name: Install QMK CLI
+        run: python3 -m pip install --user qmk
+
+      - name: Install keyboard files
+        run: |
+          mkdir -p qmk_firmware/keyboards/rk/r75
+          cp -a r75/source/keyboards/rk/r75/ansi qmk_firmware/keyboards/rk/r75/ansi
+
+      - name: Build firmware
+        working-directory: qmk_firmware
+        run: ~/.local/bin/qmk compile -j 0 -kb rk/r75/ansi -km via
+
+      - name: Collect firmware and checksums
+        run: |
+          mkdir -p dist
+          find qmk_firmware -maxdepth 1 -type f \( -name '*.hex' -o -name '*.bin' \) -exec cp {} dist/ \;
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*
