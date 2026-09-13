@@ -14,20 +14,25 @@ jobs:
 
     steps:
       - name: Checkout firmware
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: r75
 
       - name: Checkout QMK
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: qmk/qmk_firmware
           ref: 08c662f286ddfd12a985f57b584b02eca5af0ae6
           submodules: recursive
           path: qmk_firmware
 
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gcc-arm-none-eabi
+
       - name: Install QMK CLI
-        run: python3 -m pip install --user qmk
+        run: python3 -m pip install --user qmk==1.2.0
 
       - name: Install keyboard files
         run: |
@@ -36,11 +41,19 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
+
           path = Path('qmk_firmware/keyboards/rk/r75/ansi/keyboard.json')
           data = json.loads(path.read_text())
           data['url'] = 'https://github.com/nabobalis/Royal-Kludge-R75'
+          data['dynamic_keymap']['layer_count'] = 5
+          data.setdefault('host', {}).setdefault('default', {})['nkro'] = True
+          data['usb'].pop('force_nkro', None)
           path.write_text(json.dumps(data, indent=4) + '\n')
           PY
+
+      - name: Lint keyboard
+        working-directory: qmk_firmware
+        run: ~/.local/bin/qmk lint -kb rk/r75/ansi
 
       - name: Build firmware
         working-directory: qmk_firmware
