@@ -78,7 +78,7 @@ All other keys remain transparent to the normal layout. Repeat `Fn` + `N` to tur
 
 ## RGB layer indicators
 
-The selected RGB Matrix effect continues to run on transparent keys while layer controls are highlighted.
+When a non-base layer is active, unused keys are turned off and only keys with actions on that layer are illuminated.
 
 - Fn media/system hotkeys are orange.
 - Fn RGB controls are cyan.
