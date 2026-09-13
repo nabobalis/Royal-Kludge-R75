@@ -33,6 +33,14 @@ jobs:
         run: |
           mkdir -p qmk_firmware/keyboards/rk/r75
           cp -a r75/source/keyboards/rk/r75/ansi qmk_firmware/keyboards/rk/r75/ansi
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('qmk_firmware/keyboards/rk/r75/ansi/keyboard.json')
+          data = json.loads(path.read_text())
+          data['url'] = 'https://github.com/nabobalis/Royal-Kludge-R75'
+          path.write_text(json.dumps(data, indent=4) + '\n')
+          PY
 
       - name: Build firmware
         working-directory: qmk_firmware
@@ -42,6 +50,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: royal-kludge-r75-ansi
+          if-no-files-found: error
           path: |
             qmk_firmware/*.bin
             qmk_firmware/*.hex
