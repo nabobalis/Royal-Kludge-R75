@@ -29,9 +29,11 @@ The QMK keyboard definition is under:
 
 `source/keyboards/rk/r75/ansi`
 
-The VIA layout definition is:
+The VIA keyboard definition is:
 
 `layouts/VIA Layout.json`
+
+Release builds copy that definition to the simpler filename `rk_r75_ansi_via.json`.
 
 `firmware/Original Firmware.hex` is retained as a recovery/reference image from the original repository.
 
@@ -49,9 +51,15 @@ The QMK commit and GitHub Actions revisions are pinned in `.github/workflows/bui
 
 ## Releases
 
-Push a tag beginning with `v`, such as `v0.1.0`, to build the firmware and create a GitHub release with SHA-256 checksums.
+Push a tag beginning with `v`, such as `v0.1.1`, to build the firmware and create a GitHub release.
 
-For normal use, download `rk_r75_ansi_via.bin` from the [latest GitHub release](https://github.com/nabobalis/Royal-Kludge-R75/releases/latest). The release also contains `SHA256SUMS.txt` so the downloaded firmware can be verified before flashing.
+For normal use, download these files from the [latest GitHub release](https://github.com/nabobalis/Royal-Kludge-R75/releases/latest):
+
+- `rk_r75_ansi_via.bin` - firmware to flash to the keyboard.
+- `rk_r75_ansi_via.json` - VIA keyboard definition used by the VIA web app.
+- `SHA256SUMS.txt` - SHA-256 checksums for both files.
+
+The JSON file is not firmware and is not flashed to the keyboard. It tells VIA how to display and communicate with this R75 firmware.
 
 ## Flashing
 
@@ -121,6 +129,71 @@ When moving from the older firmware/layout to this cleaned five-layer version, c
 This intentionally clears saved VIA remaps and other EEPROM-backed settings and then resets the keyboard.
 
 For later firmware updates, the protected bootloader sequence is `Fn` + `Right Alt`, then triple-tap `Q`.
+
+## Using VIA
+
+This firmware supports VIA, but the R75 definition is supplied by this repository rather than automatically downloaded by VIA. Use the release JSON as a draft keyboard definition.
+
+1. Download `rk_r75_ansi_via.json` from the [latest release](https://github.com/nabobalis/Royal-Kludge-R75/releases/latest).
+2. Open the [VIA web app](https://usevia.app/) in a Chromium-based browser with WebHID support, such as Chrome or Edge.
+3. Open VIA's Settings and enable the **Design** tab if it is hidden.
+4. Open **Design** and choose **Load Draft Definition**.
+5. Select `rk_r75_ansi_via.json`.
+6. Connect the keyboard and authorize it when the browser asks for access.
+7. Open **Configure** / **Keymap**. Select the layer you want to edit, click a key on the keyboard diagram, and choose the replacement keycode.
+
+VIA writes dynamic keymap changes to the keyboard's non-volatile memory, so normal remapping does not require rebuilding or reflashing the firmware.
+
+Use VIA's **Save + Load** controls to export a backup before making large changes. That backup contains your VIA configuration; it is different from `rk_r75_ansi_via.json`, which describes the keyboard itself.
+
+### Changing key assignments
+
+For normal key remapping, do not edit the JSON definition. Load the JSON into VIA once, then make the changes in VIA's **Keymap** view.
+
+The firmware exposes five layers. The protected Maintenance actions and the Config/Numpad access paths are documented in [`LAYERS.md`](LAYERS.md). Be careful when remapping the keys used to reach those layers, because it is possible to make those functions inconvenient to access.
+
+### Changing the compiled default keymap
+
+If you want different defaults to be built into the firmware rather than stored as a personal VIA configuration, edit:
+
+`source/keyboards/rk/r75/ansi/keymaps/via/keymap.c`
+
+Then build and flash a new firmware image.
+
+VIA stores its dynamic keymap in EEPROM. Existing EEPROM settings take precedence over newly compiled defaults, so after intentionally changing the defaults in `keymap.c`, clear EEPROM once to seed VIA from the new defaults:
+
+- hold `Fn` + `Right Alt`;
+- triple-tap `Z`.
+
+Clearing EEPROM deletes saved VIA remaps and other EEPROM-backed settings, so export a VIA backup first if you may want to restore them.
+
+### Updating the VIA keyboard definition
+
+Edit the repository source file:
+
+`layouts/VIA Layout.json`
+
+This file describes the keyboard to VIA. It is separate from the keymap stored in the keyboard. In particular:
+
+- `vendorId` and `productId` must continue to match the firmware USB ID (`342d:e484`) unless the firmware is deliberately changed at the same time.
+- `matrix.rows`, `matrix.cols`, and the matrix coordinates in `layouts.keymap` must match the firmware's physical switch matrix.
+- `customKeycodes` must stay in the same order as the corresponding QMK custom/user keycodes. The current custom entry is `SOCD Toggle`.
+- `menus` must match features actually implemented by the firmware; the current definition exposes RGB Matrix controls.
+- the physical key arrangement is stored in `layouts.keymap` as KLE-style data.
+
+For physical-layout edits, VIA recommends using [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/). KLE cannot directly import the complete VIA definition. Copy only the contents of the VIA JSON's `layouts.keymap` array into KLE's **Raw data** view. When bringing changes back, export valid JSON from KLE and use that data to update `layouts.keymap`; do not paste KLE's relaxed/raw syntax directly into the VIA definition.
+
+After editing the definition:
+
+1. Open VIA's **Design** tab.
+2. Load the edited file with **Load Draft Definition**.
+3. Resolve any validation errors before using it normally.
+4. Verify the physical key positions and matrix mapping.
+5. Check all five layers, the encoder, RGB controls, and the `SOCD Toggle` custom keycode.
+6. Remap a test key, disconnect/reconnect the keyboard, and confirm the mapping persists.
+7. Export and re-import a VIA layout backup to confirm the definition still works with VIA's Save + Load flow.
+
+If the JSON definition changes, update `layouts/VIA Layout.json` in the repository. The release workflow automatically publishes it as `rk_r75_ansi_via.json` in subsequent releases.
 
 ## Maintenance
 
