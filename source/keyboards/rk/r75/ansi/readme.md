@@ -1,22 +1,25 @@
-# RK851
+# Royal Kludge R75 ANSI
 
-* Keyboard Maintainer: [sdk66](https://github.com/sdk66)
-* Hardware Supported: RK851
-* Hardware Availability: [rk](http://www.rkgaming.com)
+QMK keyboard definition for the wired ANSI Royal Kludge R75.
 
-Make example for this keyboard (after setting up your build environment):
+- Maintainer: sdk66 / repository maintainers
+- Keyboard: Royal Kludge R75 wired ANSI
+- Bootloader: WB32 DFU
+- USB VID:PID: `342d:e484`
 
-    make rk/rk851/ansi:default
-        
-Flashing example for this keyboard:
+Build the VIA keymap from a QMK checkout containing this keyboard definition:
 
-    make rk/rk851/ansi:default:flash
+```sh
+qmk compile -j 0 -kb rk/r75/ansi -km via
+```
 
-To reset the board into bootloader mode, do one of the following:
+The firmware layer map is documented in the repository-level `LAYERS.md`.
 
-* Hold the Reset switch mounted on the bottom side of the PCB while connecting the USB cable
-* Hold the Escape key while connecting the USB cable (also erases persistent settings)
-* Fn+R_Shift+Esc will reset the board to bootloader mode if you have flashed the default QMK keymap
+## Bootloader and EEPROM maintenance
 
-See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
+The VIA keymap protects destructive actions behind a momentary Maintenance layer and triple-tap actions:
 
+- Hold `Fn` + `Right Alt`, then triple-tap `Q` to enter the reset/bootloader path.
+- Hold `Fn` + `Right Alt`, then triple-tap `Z` to clear EEPROM and reset.
+
+The hardware reset switch and QMK Bootmagic behavior remain available independently of the keymap.
