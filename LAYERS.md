@@ -2,7 +2,7 @@
 
 The VIA keymap has five firmware layers. Keys not listed below are transparent and fall through to the next active lower layer.
 
-NKRO is intended to be enabled by default with no key-accessible toggle. SOCD cleaning is enabled at boot and may be toggled at runtime from the Config layer.
+NKRO is enforced on by the firmware and has no key-accessible off/toggle action. SOCD cleaning is enabled at boot and may be toggled at runtime from the Config layer.
 
 ## Layer 0 — Base
 
@@ -80,7 +80,9 @@ Access: hold `Fn` + `Right Shift`.
 | T | Toggle SOCD cleaning for the current boot session |
 | N | Toggle the Numpad layer |
 
-NKRO is deliberately not exposed here; the firmware is configured to use NKRO by default with no keyboard shortcut to disable it.
+Release W/A/S/D before changing the SOCD setting so the cleaner starts from an unambiguous physical-key state.
+
+NKRO is deliberately not exposed here. The firmware enables it as the QMK host default, repairs an older saved NKRO-off setting at startup, and rejects QMK Magic NKRO-off/toggle keycodes.
 
 ## RGB layer indicators
 
