@@ -1,0 +1,43 @@
+exclude = '^firmware/Original Firmware\.hex$'
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+    { id = "check-json" },
+    { id = "check-yaml" },
+    { id = "check-toml" },
+    { id = "check-case-conflict" },
+    { id = "check-illegal-windows-names" },
+    { id = "check-merge-conflict" },
+    { id = "detect-private-key" },
+    { id = "check-added-large-files" },
+    { id = "forbid-new-submodules" },
+]
+
+[[repos]]
+repo = "https://github.com/astral-sh/ruff-pre-commit"
+rev = "cb8c523fd4835aba42af70f4cad5568db4df0b6c" # v0.16.0
+hooks = [
+    { id = "ruff-check" },
+    { id = "ruff-format" },
+]
+
+[[repos]]
+repo = "https://github.com/rhysd/actionlint"
+rev = "914e7df21a07ef503a81201c76d2b11c789d3fca" # v1.7.12
+hooks = [
+    { id = "actionlint" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "validate-metadata"
+name = "Validate keyboard and VIA metadata"
+language = "system"
+entry = "python3 scripts/validate_metadata.py"
+files = '^(source/keyboards/rk/r75/ansi/keyboard\.json|layouts/VIA Layout\.json|scripts/validate_metadata\.py)$'
+pass_filenames = false
