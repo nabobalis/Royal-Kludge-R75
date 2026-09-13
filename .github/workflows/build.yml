@@ -1,0 +1,47 @@
+name: Build firmware
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout firmware
+        uses: actions/checkout@v4
+        with:
+          path: r75
+
+      - name: Checkout QMK
+        uses: actions/checkout@v4
+        with:
+          repository: qmk/qmk_firmware
+          ref: 08c662f286ddfd12a985f57b584b02eca5af0ae6
+          submodules: recursive
+          path: qmk_firmware
+
+      - name: Install QMK CLI
+        run: python3 -m pip install --user qmk
+
+      - name: Install keyboard files
+        run: |
+          mkdir -p qmk_firmware/keyboards/rk/r75
+          cp -a r75/source/keyboards/rk/r75/ansi qmk_firmware/keyboards/rk/r75/ansi
+
+      - name: Build firmware
+        working-directory: qmk_firmware
+        run: ~/.local/bin/qmk compile -j 0 -kb rk/r75/ansi -km via
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: royal-kludge-r75-ansi
+          path: |
+            qmk_firmware/*.bin
+            qmk_firmware/*.hex
