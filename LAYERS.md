@@ -12,6 +12,7 @@ Standard ANSI/US Windows layout.
 - Encoder: volume down / volume up
 - SOCD cleaner: W/S and A/D use last-input priority
 - Caps Lock: the Caps key is amber while host Caps Lock is active
+- Scroll Lock: the Delete key is amber while host Scroll Lock is active
 
 ## Layer 1 — Fn
 
@@ -51,6 +52,8 @@ Access: hold `Fn`.
 | Right | RGB speed up |
 | Encoder | Media rewind / fast-forward |
 
+RGB lighting state, mode, hue, saturation, brightness, and animation speed are stored in EEPROM and survive power cycles. Clearing EEPROM restores the compiled RGB defaults.
+
 Release W/A/S/D before changing the SOCD setting so the cleaner starts from an unambiguous physical-key state.
 
 ## Layer 2 — Maintenance
@@ -83,10 +86,10 @@ All other keys remain transparent to the normal layout. Repeat `Fn` + `N` to tur
 
 When a non-base layer is active, unused keys are turned off and only keys with actions on that layer are illuminated.
 
-- Base: Caps is amber while host Caps Lock is active.
-- Fn media/system hotkeys are orange.
+- Base: Caps is amber while host Caps Lock is active; Delete is amber while host Scroll Lock is active.
+- Fn media/system hotkeys are orange; Delete changes to amber while Scroll Lock is active.
 - Fn RGB controls, including Esc and Backspace, are cyan.
-- `T` is red for SOCD toggle.
+- `T` is green while SOCD cleaning is enabled and red while it is disabled.
 - `N` is green for Numpad toggle.
 - `Right Alt` is magenta for Maintenance access.
 - Maintenance lights only `Q` red and `Z` purple.

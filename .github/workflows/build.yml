@@ -18,8 +18,11 @@ jobs:
         with:
           path: r75
 
-      - name: Validate metadata
-        run: python3 r75/scripts/validate_metadata.py
+      - name: Run prek checks
+        uses: j178/prek-action@4e14d07f9231acabce116ccfca13b13dd9755ece # v3.0.0
+        with:
+          working-directory: r75
+          prek-version: "0.5.0"
 
       - name: Checkout QMK
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
