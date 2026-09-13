@@ -10,7 +10,7 @@ This repository supports the ANSI/US layout only. ISO variants and OpenRGB/Signa
 - VIA support
 - ANSI/US layout
 - Rotary encoder support
-- NKRO enabled by default with no key-accessible toggle
+- NKRO enforced on with no key-accessible off/toggle action
 - Standard QMK RGB Matrix effects
 - SOCD cleaning for W/S and A/D using last-input priority
 - Protected bootloader reset and EEPROM clear actions
@@ -55,9 +55,11 @@ Push a tag beginning with `v`, such as `v0.1.0`, to build the firmware and creat
 
 The board uses the WB32 DFU bootloader. Flash only firmware built for the wired ANSI R75 (`342d:e484`) and keep a known-good recovery image available.
 
+When moving from the older firmware/layout to this cleaned five-layer version, clear EEPROM once after flashing so VIA is initialized from the current layer defaults. The protected key sequence is `Fn` + `Right Alt`, then triple-tap `Z`. This intentionally clears saved VIA remaps and other EEPROM-backed settings.
+
 ## Maintenance
 
-This fork includes fixes for QMK callback chaining, RGB indicator queue linkage, RGB indicator bounds, invalid/dead layer references, and stale layer definitions. Compatibility with the pinned upstream QMK revision is checked by GitHub Actions.
+This fork includes fixes for QMK callback chaining, RGB indicator queue linkage, RGB indicator bounds, invalid/dead layer references, stale layer definitions, unsafe fallback EEPROM clearing, and outdated VIA custom key labels. Compatibility with the pinned upstream QMK revision is checked by GitHub Actions.
 
 ## Credits
 
