@@ -39,7 +39,7 @@ static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
     current_hsv.v = 255;
 
     rgb_t current_rgb = hsv_to_rgb(current_hsv);
-    rgb_t highlight = get_complementary_color(current_rgb, false);
+    rgb_t highlight = get_complementary_color(current_rgb);
 
     // Number row 1 through = (LEDs 23 through 34).
     for (uint8_t i = 23; i <= 34; i++) {

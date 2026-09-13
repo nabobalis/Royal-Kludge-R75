@@ -4,7 +4,7 @@
 #include QMK_KEYBOARD_H
 
 #include "features/defines.h"
-#include "features/tap_hold.h"
+#include "features/maintenance.h"
 #include "features/rgb_keys.h"
 #include "features/socd_cleaner.h"
 
@@ -13,8 +13,8 @@ socd_cleaner_t socd_v = {{KC_W, KC_S}, SOCD_CLEANER_LAST};
 socd_cleaner_t socd_h = {{KC_A, KC_D}, SOCD_CLEANER_LAST};
 
 enum tap_dance_keys {
-    TD_RESET, // require 3 taps to reset board
-    TD_CLEAR, // require 3 taps to clear EEPROM
+    TD_RESET,
+    TD_CLEAR,
 };
 
 enum custom_keycodes {

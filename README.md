@@ -195,10 +195,6 @@ After editing the definition:
 
 If the JSON definition changes, update `layouts/VIA Layout.json` in the repository. The release workflow automatically publishes it as `rk_r75_ansi_via.json` in subsequent releases.
 
-## Maintenance
-
-This fork includes fixes for QMK callback chaining, RGB indicator queue linkage, RGB indicator bounds, invalid/dead layer references, stale layer definitions, unsafe fallback EEPROM clearing, and outdated VIA custom key labels. Compatibility with the pinned upstream QMK revision is checked by GitHub Actions.
-
 ## Credits
 
 Derived from the original Royal Kludge R75 QMK work by `snakkarike` and earlier contributors including `sdk66`, `irfanjmdn`, and `iamdanielv`. Existing source-file copyright and license notices are retained.

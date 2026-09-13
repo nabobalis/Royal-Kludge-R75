@@ -54,8 +54,6 @@ The destructive actions use triple-tap protection.
 | Q, triple tap | Enter the bootloader/reset path |
 | Z, triple tap | Clear EEPROM and reset |
 
-No other maintenance actions are assigned.
-
 ## Layer 3 — Numpad
 
 Toggle: hold `Fn` + `Right Shift`, then press `N`.
@@ -81,8 +79,6 @@ Access: hold `Fn` + `Right Shift`.
 | N | Toggle the Numpad layer |
 
 Release W/A/S/D before changing the SOCD setting so the cleaner starts from an unambiguous physical-key state.
-
-NKRO is deliberately not exposed here. The firmware enables it as the QMK host default, repairs an older saved NKRO-off setting at startup, and rejects QMK Magic NKRO-off/toggle keycodes.
 
 ## RGB layer indicators
 
