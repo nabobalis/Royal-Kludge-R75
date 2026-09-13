@@ -59,42 +59,29 @@ static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
 }
 
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
-    uint8_t current_layer = get_highest_layer(layer_state);
-    led_t   host_leds     = host_keyboard_led_state();
+    led_t host_leds = host_keyboard_led_state();
 
-    if (current_layer == _BASE && rgb_matrix_get_flags() == LED_FLAG_INDICATOR) {
+    if (layer_state_is(_MAINT)) {
         clear_led_range(led_min, led_max);
-    }
-
-    switch (current_layer) {
-        case _BASE:
-            if (host_leds.caps_lock) {
-                set_indicator_color(led_min, led_max, 50, 0xFF, 0xA0, 0x00); // Caps Lock
-            }
-            break;
-
-        case _FN:
+        set_indicator_color(led_min, led_max, 48, 0xFF, 0x00, 0x00); // Q: bootloader reset
+        set_indicator_color(led_min, led_max, 74, 0x7A, 0x00, 0xFF); // Z: EEPROM clear
+    } else if (layer_state_is(_FN)) {
+        clear_led_range(led_min, led_max);
+        highlight_fn_keys(led_min, led_max);
+    } else if (layer_state_is(_NUMPAD)) {
+        clear_led_range(led_min, led_max);
+        uint8_t r = host_leds.num_lock ? 0 : 0xFF;
+        uint8_t g = host_leds.num_lock ? 0xFF : 0x60;
+        for (uint8_t i = 23; i <= 34; i++) {
+            set_indicator_color(led_min, led_max, i, r, g, 0);
+        }
+    } else {
+        if (rgb_matrix_get_flags() == LED_FLAG_INDICATOR) {
             clear_led_range(led_min, led_max);
-            highlight_fn_keys(led_min, led_max);
-            break;
-
-        case _MAINT:
-            clear_led_range(led_min, led_max);
-            set_indicator_color(led_min, led_max, 48, 0xFF, 0x00, 0x00); // Q: bootloader reset
-            set_indicator_color(led_min, led_max, 74, 0x7A, 0x00, 0xFF); // Z: EEPROM clear
-            break;
-
-        case _NUMPAD: {
-            clear_led_range(led_min, led_max);
-            uint8_t r = host_leds.num_lock ? 0 : 0xFF;
-            uint8_t g = host_leds.num_lock ? 0xFF : 0x60;
-            for (uint8_t i = 23; i <= 34; i++) {
-                set_indicator_color(led_min, led_max, i, r, g, 0);
-            }
-        } break;
-
-        default:
-            break;
+        }
+        if (host_leds.caps_lock) {
+            set_indicator_color(led_min, led_max, 50, 0xFF, 0xA0, 0x00); // Caps Lock
+        }
     }
 
     process_indicator_queue(led_min, led_max);
