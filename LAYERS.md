@@ -11,6 +11,7 @@ Standard ANSI/US Windows layout.
 - `Fn`: hold for Layer 1 (Fn)
 - Encoder: volume down / volume up
 - SOCD cleaner: W/S and A/D use last-input priority
+- Caps Lock: the Caps key is amber while host Caps Lock is active
 
 ## Layer 1 — Fn
 
@@ -18,6 +19,7 @@ Access: hold `Fn`.
 
 | Key | Action |
 | --- | --- |
+| Esc | Toggle RGB Matrix lighting |
 | F1 | My Computer |
 | F2 | Web Home |
 | F3 | Mail |
@@ -31,6 +33,7 @@ Access: hold `Fn`.
 | F11 | Volume Down |
 | F12 | Volume Up |
 | Delete | Scroll Lock |
+| Backspace | Previous RGB Matrix mode |
 | Home | Print Screen |
 | T | Toggle SOCD cleaning for the current boot session |
 | [ | RGB hue down |
@@ -80,10 +83,11 @@ All other keys remain transparent to the normal layout. Repeat `Fn` + `N` to tur
 
 When a non-base layer is active, unused keys are turned off and only keys with actions on that layer are illuminated.
 
+- Base: Caps is amber while host Caps Lock is active.
 - Fn media/system hotkeys are orange.
-- Fn RGB controls are cyan.
+- Fn RGB controls, including Esc and Backspace, are cyan.
 - `T` is red for SOCD toggle.
 - `N` is green for Numpad toggle.
 - `Right Alt` is magenta for Maintenance access.
 - Maintenance lights only `Q` red and `Z` purple.
-- Numpad lights only the converted number-row keys green.
+- Numpad number-row keys are green when host Num Lock is on and amber when it is off.

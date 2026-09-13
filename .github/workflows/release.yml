@@ -18,6 +18,9 @@ jobs:
         with:
           path: r75
 
+      - name: Validate metadata
+        run: python3 r75/scripts/validate_metadata.py
+
       - name: Checkout QMK
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

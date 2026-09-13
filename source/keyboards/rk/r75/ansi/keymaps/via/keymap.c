@@ -47,8 +47,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_FN] = LAYOUT(
-        _______,  KC_MYCM,  KC_WHOM,  KC_MAIL,  KC_CALC,  KC_MSEL,  KC_MSTP,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  KC_SCRL,  _______,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_PSCR,
+        RM_TOGG,  KC_MYCM,  KC_WHOM,  KC_MAIL,  KC_CALC,  KC_MSEL,  KC_MSTP,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  KC_SCRL,  _______,
+        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_PREV,  KC_PSCR,
         _______,  _______,  _______,  _______,  _______,  SOCD_TOG, _______,  _______,  _______,  _______,  _______,  RM_HUED,  RM_HUEU,  RM_NEXT,  KC_PAUSE,
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_SATD,  RM_SATU,            _______,  KC_END,
         _______,  _______,  _______,  _______,  _______,  _______,  TG(_NUMPAD), _______, _______, _______,  _______,  _______,            RM_VALU,

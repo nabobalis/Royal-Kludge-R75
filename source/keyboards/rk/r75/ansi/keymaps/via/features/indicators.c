@@ -40,10 +40,12 @@ static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
         set_indicator_color(led_min, led_max, i, 0xC0, 0x3D, 0x00);
     }
 
-    // RGB controls: arrows, [, ], backslash, ; and '.
+    // RGB controls: Esc, Backspace, arrows, [, ], backslash, ; and '.
     set_indicator_color(led_min, led_max, 2, 0, 255, 255);
     set_indicator_color(led_min, led_max, 3, 0, 255, 255);
     set_indicator_color(led_min, led_max, 4, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 21, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 35, 0, 255, 255);
     set_indicator_color(led_min, led_max, 36, 0, 255, 255);
     set_indicator_color(led_min, led_max, 37, 0, 255, 255);
     set_indicator_color(led_min, led_max, 38, 0, 255, 255);
@@ -58,12 +60,19 @@ static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
 
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     uint8_t current_layer = get_highest_layer(layer_state);
+    led_t   host_leds     = host_keyboard_led_state();
 
     if (current_layer == _BASE && rgb_matrix_get_flags() == LED_FLAG_INDICATOR) {
         clear_led_range(led_min, led_max);
     }
 
     switch (current_layer) {
+        case _BASE:
+            if (host_leds.caps_lock) {
+                set_indicator_color(led_min, led_max, 50, 0xFF, 0xA0, 0x00); // Caps Lock
+            }
+            break;
+
         case _FN:
             clear_led_range(led_min, led_max);
             highlight_fn_keys(led_min, led_max);
@@ -75,12 +84,14 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
             set_indicator_color(led_min, led_max, 74, 0x7A, 0x00, 0xFF); // Z: EEPROM clear
             break;
 
-        case _NUMPAD:
+        case _NUMPAD: {
             clear_led_range(led_min, led_max);
+            uint8_t r = host_leds.num_lock ? 0 : 0xFF;
+            uint8_t g = host_leds.num_lock ? 0xFF : 0x60;
             for (uint8_t i = 23; i <= 34; i++) {
-                set_indicator_color(led_min, led_max, i, 0, 255, 0);
+                set_indicator_color(led_min, led_max, i, r, g, 0);
             }
-            break;
+        } break;
 
         default:
             break;

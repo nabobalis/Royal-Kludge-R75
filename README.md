@@ -11,7 +11,7 @@ This repository supports the ANSI/US layout only. ISO variants and OpenRGB/Signa
 - ANSI/US layout
 - Rotary encoder support
 - NKRO enforced on with no key-accessible off/toggle action
-- Standard QMK RGB Matrix effects
+- Standard QMK RGB Matrix effects and layer/lock indicators
 - SOCD cleaning for W/S and A/D using last-input priority
 - Protected bootloader reset and EEPROM clear actions
 
@@ -51,7 +51,7 @@ The QMK commit and GitHub Actions revisions are pinned in `.github/workflows/bui
 
 ## Releases
 
-Push a tag beginning with `v`, such as `v0.1.2`, to build the firmware and create a GitHub release.
+Push a tag beginning with `v`, such as `v0.2.1`, to build the firmware and create a GitHub release.
 
 For normal use, download these files from the [latest GitHub release](https://github.com/nabobalis/Royal-Kludge-R75/releases/latest):
 
@@ -117,6 +117,51 @@ If `wb32-dfu-updater_cli -l` does not show the keyboard:
 - see QMK's [Windows bootloader driver guide](https://docs.qmk.fm/driver_installation_zadig) and the [WB32 updater project](https://github.com/WestberryTech/wb32-dfu-updater) for WB32-specific driver information.
 
 Do not experiment with different flash addresses if the device is not detected.
+
+### macOS
+
+Install the WB32 updater with [Homebrew](https://formulae.brew.sh/formula/wb32-dfu-updater_cli):
+
+```sh
+brew install wb32-dfu-updater_cli
+```
+
+Download `rk_r75_ansi_via.bin`, enter bootloader mode with `Fn` + `Right Alt` then triple-tap `Q`, and verify the device is visible:
+
+```sh
+wb32-dfu-updater_cli -l
+```
+
+From the directory containing the firmware, flash it with:
+
+```sh
+wb32-dfu-updater_cli -t -s 0x08000000 -D rk_r75_ansi_via.bin
+```
+
+If the keyboard remains in DFU mode after a successful write:
+
+```sh
+wb32-dfu-updater_cli -R
+```
+
+### Linux
+
+Install `wb32-dfu-updater_cli` using one of the methods documented by the [upstream WB32 updater project](https://github.com/WestberryTech/wb32-dfu-updater). Fedora packages and a Homebrew package for other Linux systems are available; the utility can also be built from source.
+
+Enter bootloader mode, verify the device, and flash the same `.bin` image used on Windows and macOS:
+
+```sh
+wb32-dfu-updater_cli -l
+wb32-dfu-updater_cli -t -s 0x08000000 -D rk_r75_ansi_via.bin
+```
+
+If USB permissions prevent access, install the appropriate QMK/Linux `udev` rules rather than routinely running the flasher as root. See QMK's [Linux udev guidance](https://docs.qmk.fm/faq_build#linux-udev-rules).
+
+If the keyboard remains in DFU mode after a successful write:
+
+```sh
+wb32-dfu-updater_cli -R
+```
 
 ### First flash / EEPROM reset
 
