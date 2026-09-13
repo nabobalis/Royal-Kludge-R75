@@ -19,7 +19,7 @@ USB VID:PID: `342d:e484`.
 
 ## Layers
 
-The firmware uses five defined layers: Base, Fn, Maintenance, Numpad, and Config.
+The firmware uses four defined layers: Base, Fn, Maintenance, and Numpad.
 
 See [`LAYERS.md`](LAYERS.md) for the exact key assignments and access combinations.
 
@@ -51,7 +51,7 @@ The QMK commit and GitHub Actions revisions are pinned in `.github/workflows/bui
 
 ## Releases
 
-Push a tag beginning with `v`, such as `v0.1.1`, to build the firmware and create a GitHub release.
+Push a tag beginning with `v`, such as `v0.1.2`, to build the firmware and create a GitHub release.
 
 For normal use, download these files from the [latest GitHub release](https://github.com/nabobalis/Royal-Kludge-R75/releases/latest):
 
@@ -120,7 +120,7 @@ Do not experiment with different flash addresses if the device is not detected.
 
 ### First flash / EEPROM reset
 
-When moving from the older firmware/layout to this cleaned five-layer version, clear EEPROM once after flashing so VIA is initialized from the current layer defaults:
+When moving to a firmware version that changes the layer structure or compiled keymap defaults, clear EEPROM once after flashing so VIA is initialized from the current defaults:
 
 1. Allow the keyboard to boot normally after the new firmware has been flashed.
 2. Hold `Fn` + `Right Alt`.
@@ -150,7 +150,7 @@ Use VIA's **Save + Load** controls to export a backup before making large change
 
 For normal key remapping, do not edit the JSON definition. Load the JSON into VIA once, then make the changes in VIA's **Keymap** view.
 
-The firmware exposes five layers. The protected Maintenance actions and the Config/Numpad access paths are documented in [`LAYERS.md`](LAYERS.md). Be careful when remapping the keys used to reach those layers, because it is possible to make those functions inconvenient to access.
+The firmware exposes four layers. The protected Maintenance actions and Numpad toggle are documented in [`LAYERS.md`](LAYERS.md). Be careful when remapping the keys used to reach those functions, because it is possible to make them inconvenient to access.
 
 ### Changing the compiled default keymap
 
@@ -189,7 +189,7 @@ After editing the definition:
 2. Load the edited file with **Load Draft Definition**.
 3. Resolve any validation errors before using it normally.
 4. Verify the physical key positions and matrix mapping.
-5. Check all five layers, the encoder, RGB controls, and the `SOCD Toggle` custom keycode.
+5. Check all four layers, the encoder, RGB controls, and the `SOCD Toggle` custom keycode.
 6. Remap a test key, disconnect/reconnect the keyboard, and confirm the mapping persists.
 7. Export and re-import a VIA layout backup to confirm the definition still works with VIA's Save + Load flow.
 

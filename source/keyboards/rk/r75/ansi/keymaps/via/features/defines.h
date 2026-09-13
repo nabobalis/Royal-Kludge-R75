@@ -5,5 +5,4 @@ enum layer_names {
     _FN,
     _MAINT,
     _NUMPAD,
-    _CONFIG,
 };

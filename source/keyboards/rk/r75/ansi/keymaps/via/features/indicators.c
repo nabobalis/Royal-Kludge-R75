@@ -28,23 +28,32 @@ static void clear_led_range(uint8_t led_min, uint8_t led_max) {
     }
 }
 
-static void fill_led_range(uint8_t led_min, uint8_t led_max, uint8_t r, uint8_t g, uint8_t b) {
-    for (uint8_t i = led_min; i < led_max; i++) {
-        RGB_MATRIX_INDICATOR_SET_COLOR(i, r, g, b);
+static void set_indicator_color(uint8_t led_min, uint8_t led_max, uint8_t index, uint8_t r, uint8_t g, uint8_t b) {
+    if (index >= led_min && index < led_max) {
+        RGB_MATRIX_INDICATOR_SET_COLOR(index, r, g, b);
     }
 }
 
 static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
-    hsv_t current_hsv = rgb_matrix_get_hsv();
-    current_hsv.v = 255;
-
-    rgb_t current_rgb = hsv_to_rgb(current_hsv);
-    rgb_t highlight = get_complementary_color(current_rgb);
-
-    // Number row 1 through = (LEDs 23 through 34).
-    for (uint8_t i = 23; i <= 34; i++) {
-        RGB_MATRIX_INDICATOR_SET_COLOR(i, highlight.r, highlight.g, highlight.b);
+    // F1-F12, Delete, Home, Page Up and Page Down.
+    for (uint8_t i = 5; i <= 20; i++) {
+        set_indicator_color(led_min, led_max, i, 0xC0, 0x3D, 0x00);
     }
+
+    // RGB controls: arrows, [, ], backslash, ; and '.
+    set_indicator_color(led_min, led_max, 2, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 3, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 4, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 36, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 37, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 38, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 60, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 61, 0, 255, 255);
+    set_indicator_color(led_min, led_max, 63, 0, 255, 255);
+
+    set_indicator_color(led_min, led_max, 44, 255, 0, 0);   // T: toggle SOCD
+    set_indicator_color(led_min, led_max, 69, 0, 255, 0);   // N: toggle Numpad
+    set_indicator_color(led_min, led_max, 0, 255, 0, 255);  // Right Alt: Maintenance
 }
 
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
@@ -56,33 +65,20 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 
     switch (current_layer) {
         case _FN:
-            fill_led_range(led_min, led_max, 0xC0, 0x3D, 0x00);
             highlight_fn_keys(led_min, led_max);
-            // Right Shift opens the configuration layer while Fn is held.
-            RGB_MATRIX_INDICATOR_SET_COLOR(64, 0, 255, 255);
-            // Right Alt opens the maintenance layer while Fn is held.
-            RGB_MATRIX_INDICATOR_SET_COLOR(0, 255, 0, 255);
             break;
 
         case _MAINT:
             clear_led_range(led_min, led_max);
-            // Q: triple tap bootloader reset. Z: triple tap EEPROM clear.
-            RGB_MATRIX_INDICATOR_SET_COLOR(48, 0xFF, 0x00, 0x00);
-            RGB_MATRIX_INDICATOR_SET_COLOR(74, 0x7A, 0x00, 0xFF);
+            set_indicator_color(led_min, led_max, 48, 0xFF, 0x00, 0x00); // Q: bootloader reset
+            set_indicator_color(led_min, led_max, 74, 0x7A, 0x00, 0xFF); // Z: EEPROM clear
             break;
 
         case _NUMPAD:
             clear_led_range(led_min, led_max);
-            // The number row becomes keypad 1-0, minus and plus.
             for (uint8_t i = 23; i <= 34; i++) {
-                RGB_MATRIX_INDICATOR_SET_COLOR(i, 0, 255, 0);
+                set_indicator_color(led_min, led_max, i, 0, 255, 0);
             }
-            break;
-
-        case _CONFIG:
-            fill_led_range(led_min, led_max, 0x00, 0x00, 0x80);
-            RGB_MATRIX_INDICATOR_SET_COLOR(44, 0xFF, 0x00, 0x00); // T: toggle SOCD
-            RGB_MATRIX_INDICATOR_SET_COLOR(69, 0x00, 0xFF, 0x00); // N: toggle numpad layer
             break;
 
         default:

@@ -1,8 +1,8 @@
 # R75 ANSI Layer Reference
 
-The VIA keymap has five firmware layers. Keys not listed below are transparent and fall through to the next active lower layer.
+The VIA keymap has four firmware layers. Keys not listed below are transparent and fall through to the next active lower layer.
 
-NKRO is enforced on by the firmware and has no key-accessible off/toggle action. SOCD cleaning is enabled at boot and may be toggled at runtime from the Config layer.
+NKRO is enforced on by the firmware and has no key-accessible off/toggle action. SOCD cleaning is enabled at boot and may be toggled at runtime with `Fn` + `T`.
 
 ## Layer 0 — Base
 
@@ -32,16 +32,23 @@ Access: hold `Fn`.
 | F12 | Volume Up |
 | Delete | Scroll Lock |
 | Home | Print Screen |
+| T | Toggle SOCD cleaning for the current boot session |
+| [ | RGB hue down |
+| ] | RGB hue up |
 | Backslash | Next RGB Matrix mode |
 | Page Up | Pause |
+| ; | RGB saturation down |
+| ' | RGB saturation up |
 | Page Down | End |
-| Right Shift | Hold Layer 4 (Config) |
+| N | Toggle Layer 3 (Numpad) |
 | Right Alt | Hold Layer 2 (Maintenance) |
 | Up | RGB brightness up |
 | Left | RGB speed down |
 | Down | RGB brightness down |
 | Right | RGB speed up |
 | Encoder | Media rewind / fast-forward |
+
+Release W/A/S/D before changing the SOCD setting so the cleaner starts from an unambiguous physical-key state.
 
 ## Layer 2 — Maintenance
 
@@ -56,7 +63,7 @@ The destructive actions use triple-tap protection.
 
 ## Layer 3 — Numpad
 
-Toggle: hold `Fn` + `Right Shift`, then press `N`.
+Toggle: hold `Fn`, then press `N`.
 
 The top number row sends keypad keycodes rather than normal number-row keycodes:
 
@@ -67,22 +74,16 @@ The top number row sends keypad keycodes rather than normal number-row keycodes:
 | - | Keypad Minus |
 | = | Keypad Plus |
 
-All other keys remain transparent to the normal layout. Repeat `Fn` + `Right Shift` + `N` to turn the layer off.
-
-## Layer 4 — Config
-
-Access: hold `Fn` + `Right Shift`.
-
-| Key | Action |
-| --- | --- |
-| T | Toggle SOCD cleaning for the current boot session |
-| N | Toggle the Numpad layer |
-
-Release W/A/S/D before changing the SOCD setting so the cleaner starts from an unambiguous physical-key state.
+All other keys remain transparent to the normal layout. Repeat `Fn` + `N` to turn the layer off.
 
 ## RGB layer indicators
 
-- Fn: orange background; Right Shift and Right Alt are highlighted as sub-layer keys.
-- Maintenance: Q is red and Z is purple.
-- Numpad: keypad number-row keys are green.
-- Config: blue background; T is red and N is green.
+The selected RGB Matrix effect continues to run on transparent keys while layer controls are highlighted.
+
+- Fn media/system hotkeys are orange.
+- Fn RGB controls are cyan.
+- `T` is red for SOCD toggle.
+- `N` is green for Numpad toggle.
+- `Right Alt` is magenta for Maintenance access.
+- Maintenance lights only `Q` red and `Z` purple.
+- Numpad lights only the converted number-row keys green.
