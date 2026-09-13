@@ -50,12 +50,13 @@ jobs:
         working-directory: qmk_firmware
         run: ~/.local/bin/qmk compile -j 0 -kb rk/r75/ansi -km via
 
-      - name: Collect firmware and checksums
+      - name: Collect release files and checksums
         run: |
           mkdir -p dist
-          find qmk_firmware -maxdepth 1 -type f \( -name '*.hex' -o -name '*.bin' \) -exec cp {} dist/ \;
+          cp qmk_firmware/rk_r75_ansi_via.bin dist/
+          cp "r75/layouts/VIA Layout.json" dist/rk_r75_ansi_via.json
           cd dist
-          sha256sum * > SHA256SUMS.txt
+          sha256sum rk_r75_ansi_via.bin rk_r75_ansi_via.json > SHA256SUMS.txt
 
       - name: Publish GitHub release
         env:
