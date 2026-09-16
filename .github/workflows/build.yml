@@ -1,7 +1,12 @@
 name: Build firmware
 
 on:
+  # Only main: an unfiltered push trigger builds every branch push and then the
+  # pull_request event builds the same commit again. Tags are covered too, since
+  # a tag points at a commit already built on main, and the release workflow runs
+  # its own strict lint and metadata validation.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
