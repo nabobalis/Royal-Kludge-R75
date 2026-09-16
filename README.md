@@ -11,10 +11,11 @@ This repository supports the ANSI/US layout only. ISO variants and OpenRGB/Signa
 - ANSI/US layout
 - Rotary encoder support
 - NKRO enforced on with no key-accessible off/toggle action
-- Standard QMK RGB Matrix effects and layer/lock indicators
+- Standard QMK RGB Matrix effects, defaulting to British racing green, with per-layer key highlighting
+- LEDs driven over SPI rather than bitbang, which keeps QMK's millisecond timebase accurate
 - SOCD cleaning for W/S and A/D using last-input priority, remembered across power cycles
 - Caps Word on `Fn` + `Caps Lock`
-- Numpad layer that switches the host's Num Lock on with it
+- Embedded numpad under the right hand that switches the host's Num Lock on with it
 - Protected bootloader reset and EEPROM clear actions
 
 USB VID:PID: `342d:e484`.
@@ -24,6 +25,8 @@ USB VID:PID: `342d:e484`.
 The firmware uses four defined layers: Base, Fn, Maintenance, and Numpad.
 
 See [`LAYERS.md`](LAYERS.md) for the exact key assignments and access combinations.
+
+Caps Lock is shown by unlighting its own key rather than colouring it, alongside the keyboard's dedicated Caps Lock LED. There is no Scroll Lock indicator, because macOS never reports that state.
 
 ## Source
 
@@ -237,6 +240,8 @@ The firmware exposes four layers. The protected Maintenance actions and Numpad t
 If you want different defaults to be built into the firmware rather than stored as a personal VIA configuration, edit:
 
 `source/keyboards/rk/r75/ansi/keymaps/via/keymap.c`
+
+Lighting defaults, including the colour, live in `source/keyboards/rk/r75/ansi/config.h`. Note that QMK applies the CIE 1931 lightness curve to the brightness value, so it is perceptual rather than a raw duty cycle.
 
 Then build and flash a new firmware image.
 
