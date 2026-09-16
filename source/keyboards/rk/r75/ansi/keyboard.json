@@ -177,6 +177,7 @@
         "vid": "0x342D"
     },
     "ws2812": {
+        "driver": "spi",
         "pin": "B15"
     },
     "layouts": {
