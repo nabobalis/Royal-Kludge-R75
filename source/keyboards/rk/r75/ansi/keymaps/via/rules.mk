@@ -1,6 +1,7 @@
 ENCODER_MAP_ENABLE = yes
 VIA_ENABLE = yes
 TAP_DANCE_ENABLE = yes
+CAPS_WORD_ENABLE = yes
 LTO_ENABLE = yes
 SRC += features/indicator_queue.c
 SRC += features/maintenance.c

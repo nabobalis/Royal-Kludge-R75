@@ -10,19 +10,18 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout firmware
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: r75
+          persist-credentials: false
 
-      - name: Run prek checks
-        uses: j178/prek-action@4e14d07f9231acabce116ccfca13b13dd9755ece # v3.0.0
-        with:
-          working-directory: r75
-          prek-version: "0.5.0"
+      - name: Validate keyboard and VIA metadata
+        working-directory: r75
+        run: python3 scripts/validate_metadata.py
 
       - name: Checkout QMK
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,6 +30,7 @@ jobs:
           ref: 08c662f286ddfd12a985f57b584b02eca5af0ae6
           submodules: recursive
           path: qmk_firmware
+          persist-credentials: false
 
       - name: Install ARM toolchain
         run: |
@@ -38,7 +38,7 @@ jobs:
           sudo apt-get install --yes gcc-arm-none-eabi
 
       - name: Install QMK CLI
-        run: python3 -m pip install --user qmk==1.2.0
+        run: python3 -m pip install --user --require-hashes -r r75/.github/requirements.txt
 
       - name: Install keyboard files
         run: |
@@ -50,7 +50,7 @@ jobs:
         # QMK upstream intentionally rejects in-tree keymaps named "via";
         # this repository is an external overlay, so lint the keyboard/default
         # keymap and validate the VIA keymap by compiling it below.
-        run: ~/.local/bin/qmk lint -kb rk/r75/ansi -km default
+        run: ~/.local/bin/qmk lint --strict -kb rk/r75/ansi -km default
 
       - name: Build firmware
         working-directory: qmk_firmware

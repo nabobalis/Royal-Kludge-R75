@@ -2,7 +2,7 @@
   "name": "Royal Kludge R75",
   "vendorId": "0x342d",
   "productId": "0xe484",
-  "keycodes": ["qmk_lighting"],
+  "keycodes": ["qmk_rgb_matrix_keycodes"],
   "menus": [
     {
       "label": "Lighting",
@@ -65,8 +65,7 @@
                 ["Splash", 41],
                 ["Multisplash", 42],
                 ["Solid Splash", 43],
-                ["Solid Multisplash", 44],
-                ["Close All", 45]
+                ["Solid Multisplash", 44]
               ]
             },
             {
@@ -92,10 +91,6 @@
     {"name": "SOCD Toggle", "title": "Toggle SOCD cleaning", "shortName": "SOCD"}
   ],
   "layouts": {
-    "presets": {"Default": [0, 0]},
-    "labels": [
-      ["Bottom Row", "Encoder", "Basic code keycodes"]
-    ],
     "keymap": [
       [
         {"y": 0.25},
@@ -108,9 +103,8 @@
         "0,9", "0,10", "0,11", "0,12",
         {"x": 0.25},
         "0,13",
-        "3,12\n\n\n0,0\n\n\n\n\n\ne0",
-        {"x": 0.5},
-        "0,14\n\n\n0,1"
+        {"x": 0.25},
+        "0,14\n\n\n\n\n\n\n\n\ne0"
       ],
       [
         {"y": 0.25},

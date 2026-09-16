@@ -39,5 +39,5 @@ id = "validate-metadata"
 name = "Validate keyboard and VIA metadata"
 language = "system"
 entry = "python3 scripts/validate_metadata.py"
-files = '^(source/keyboards/rk/r75/ansi/keyboard\.json|layouts/VIA Layout\.json|scripts/validate_metadata\.py)$'
+files = '^(source/keyboards/rk/r75/ansi/(keyboard\.json|keymaps/via/(keymap\.c|features/rgb_keys\.c))|layouts/VIA Layout\.json|scripts/validate_metadata\.py)$'
 pass_filenames = false

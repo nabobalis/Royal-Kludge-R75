@@ -38,7 +38,4 @@ void housekeeping_task_kb(void) {
     } else {
         gpio_write_pin_high(LED_WIN_LOCK_PIN);
     }
-
-    // QMK keyboard-level callbacks must call the corresponding user callback.
-    housekeeping_task_user();
 }
