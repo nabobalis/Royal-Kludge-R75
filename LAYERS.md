@@ -10,6 +10,7 @@ Standard ANSI/US Windows layout.
 
 - `Fn`: hold for Layer 1 (Fn)
 - Encoder: volume down / volume up
+- Encoder press (top-right key): Mute
 - SOCD cleaner: W/S and A/D use last-input priority
 - Caps Lock: the Caps key is amber while host Caps Lock is active
 - Scroll Lock: the Delete key is amber while host Scroll Lock is active
@@ -20,7 +21,7 @@ Access: hold `Fn`.
 
 | Key | Action |
 | --- | --- |
-| Esc | Toggle RGB Matrix lighting |
+| Esc | Show or hide RGB effects on the keys |
 | F1 | My Computer |
 | F2 | Web Home |
 | F3 | Mail |
@@ -52,15 +53,17 @@ Access: hold `Fn`.
 | Right | RGB speed up |
 | Encoder | Media rewind / fast-forward |
 
-RGB lighting state, mode, hue, saturation, brightness, and animation speed are stored in EEPROM and survive power cycles. Clearing EEPROM restores the compiled RGB defaults.
+RGB lighting state, mode, hue, saturation, brightness, and animation speed are stored in EEPROM and survive power cycles. Clearing EEPROM restores the compiled RGB defaults. Brightness is capped at 180 of 255 to limit the current drawn by the 80 LEDs.
 
-Release W/A/S/D before changing the SOCD setting so the cleaner starts from an unambiguous physical-key state.
+`Fn` + `Esc` switches the effect layer off and leaves the indicators lit; it does not disable the RGB matrix. Selecting **All Off** in VIA's Lighting menu does disable the matrix, which also silences the Caps Lock, Scroll Lock and layer indicators. Neither control undoes the other, so if the keys stay dark after `Fn` + `Esc`, check that VIA is not set to **All Off**.
+
+Toggling SOCD clears the cleaner's record of which keys are held, so it always restarts from an unambiguous state. A key you were already holding when you toggled is picked up again the next time you press it.
 
 ## Layer 2 — Maintenance
 
 Access: hold `Fn` + `Right Alt`.
 
-The destructive actions use triple-tap protection.
+The destructive actions use triple-tap protection. The three taps must each fall within the tapping term of the previous one, and the action fires shortly after the third tap, or immediately if another key is pressed. One or two taps do nothing and type nothing.
 
 | Key | Action |
 | --- | --- |

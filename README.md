@@ -35,7 +35,7 @@ The VIA keyboard definition is:
 
 Release builds copy that definition to the simpler filename `rk_r75_ansi_via.json`.
 
-`firmware/Original Firmware.hex` is retained as a recovery/reference image from the original repository.
+`firmware/Original Firmware.hex` is the stock Royal Kludge image inherited from the original repository, kept so the keyboard can be returned to factory behaviour. See [Flashing](#flashing).
 
 ## Building
 
@@ -51,7 +51,7 @@ The QMK commit and GitHub Actions revisions are pinned in `.github/workflows/bui
 
 ## Releases
 
-Push a tag beginning with `v`, such as `v0.2.1`, to build the firmware and create a GitHub release.
+Push a tag beginning with `v`, such as `v0.2.1`, to build the firmware and create a GitHub release. Sign tags with `git tag -s v1.2.3` if you want the release provenance to rest on a key rather than on GitHub account control.
 
 For normal use, download these files from the [latest GitHub release](https://github.com/nabobalis/Royal-Kludge-R75/releases/latest):
 
@@ -65,7 +65,15 @@ The JSON file is not firmware and is not flashed to the keyboard. It tells VIA h
 
 The board uses the WB32 DFU bootloader. Flash only firmware built for the wired ANSI R75 (`342d:e484`) and keep a known-good recovery image available.
 
-The firmware file produced by this repository is a `.bin` file. Do not flash `firmware/Original Firmware.hex` using the WB32 command below; that file is retained only as a recovery/reference image from the original repository.
+The firmware file produced by this repository is a `.bin` file, flashed at `0x08000000` with the commands below.
+
+`firmware/Original Firmware.hex` is the stock Royal Kludge image inherited from the original repository. It is an Intel HEX file that carries its own load addresses, so it is flashed without `-s`:
+
+```sh
+wb32-dfu-updater_cli -t -D "Original Firmware.hex"
+```
+
+Use it only to return the keyboard to stock behaviour. It is an opaque vendor binary that this project cannot verify against any Royal Kludge source, and flashing it removes VIA support and every feature documented here.
 
 ### Windows
 
@@ -76,7 +84,7 @@ The recommended command-line method on Windows is [QMK MSYS](https://msys.qmk.fm
 3. Put the keyboard into WB32 DFU bootloader mode:
    - If this firmware is already installed, hold `Fn` + `Right Alt`, then triple-tap `Q`.
    - Otherwise, use the hardware reset switch on the PCB.
-   - QMK Bootmagic can also be used where available by holding `Esc` while connecting the USB cable.
+   - Holding `Esc` while connecting the USB cable also reaches the bootloader, but QMK Bootmagic **erases EEPROM first**, so VIA remaps, macros and RGB settings are lost. Export a VIA backup before using it, and prefer the `Fn` + `Right Alt` sequence above. If the keyboard seems dead after holding `Esc` at plug-in, it is sitting in DFU mode; unplug and reconnect it.
 4. Wait for Windows to detect the bootloader, then verify that the WB32 device is visible:
 
    ```sh
@@ -97,9 +105,9 @@ The recommended command-line method on Windows is [QMK MSYS](https://msys.qmk.fm
    wb32-dfu-updater_cli -t -s 0x08000000 -D rk_r75_ansi_via.bin
    ```
 
-   `0x08000000` is the WB32 firmware flash start address used by QMK. Do not disconnect the keyboard while the firmware is being written.
+   `0x08000000` is the WB32 firmware flash start address used by QMK. `-t` runs the updater non-interactively, clearing the MCU read protection without prompting, which is what QMK's own flash target does. Do not disconnect the keyboard while the firmware is being written.
 
-7. The keyboard will normally return to application mode after flashing. If it remains in DFU mode, try:
+7. Reset the keyboard back into application mode. The updater does not do this on its own after a write, so run it every time, exactly as QMK's flash target does:
 
    ```sh
    wb32-dfu-updater_cli -R
@@ -138,7 +146,7 @@ From the directory containing the firmware, flash it with:
 wb32-dfu-updater_cli -t -s 0x08000000 -D rk_r75_ansi_via.bin
 ```
 
-If the keyboard remains in DFU mode after a successful write:
+Then reset the keyboard back into application mode:
 
 ```sh
 wb32-dfu-updater_cli -R
@@ -157,7 +165,7 @@ wb32-dfu-updater_cli -t -s 0x08000000 -D rk_r75_ansi_via.bin
 
 If USB permissions prevent access, install the appropriate QMK/Linux `udev` rules rather than routinely running the flasher as root. See QMK's [Linux udev guidance](https://docs.qmk.fm/faq_build#linux-udev-rules).
 
-If the keyboard remains in DFU mode after a successful write:
+Then reset the keyboard back into application mode:
 
 ```sh
 wb32-dfu-updater_cli -R
@@ -174,6 +182,31 @@ When moving to a firmware version that changes the layer structure or compiled k
 This intentionally clears saved VIA remaps and other EEPROM-backed settings and then resets the keyboard.
 
 For later firmware updates, the protected bootloader sequence is `Fn` + `Right Alt`, then triple-tap `Q`.
+
+## Verifying a release
+
+The build is reproducible. Building the same commit against the pinned QMK revision with the same compiler reproduces the released `.bin` byte for byte, apart from the VIA EEPROM magic that QMK derives from the build date:
+
+```sh
+git clone https://github.com/qmk/qmk_firmware && cd qmk_firmware
+git checkout <the ref pinned in .github/workflows/build.yml>
+git submodule update --init --recursive
+mkdir -p keyboards/rk/r75 && cp -a <this repo>/source/keyboards/rk/r75/ansi keyboards/rk/r75/ansi
+qmk compile -j 0 -kb rk/r75/ansi -km via
+sha256sum rk_r75_ansi_via.bin
+```
+
+Compare that against `SHA256SUMS.txt` from the release.
+
+## Security notes
+
+This firmware has no logging, storage or transmission of keystrokes, and no debug console, virtual serial port or dynamic macro feature is compiled in. The USB interfaces are the keyboard itself and the raw HID channel VIA needs.
+
+That raw HID channel is worth understanding. As on any VIA-enabled keyboard, software running on the host with raw HID access can rewrite the keymap and encoder assignments, write the 16 VIA macro slots, and persist all of it to the keyboard's memory without any prompt. It can also assign a key to the bootloader or EEPROM-clear keycodes. VIA in the browser asks for per-device permission, but a native program does not. Grant HID access only to software you trust, and if you do not use VIA, set `VIA_ENABLE = no` in `keymaps/via/rules.mk` to remove the interface entirely.
+
+## Licence
+
+The repository is distributed under the GPL-3.0 text in [`LICENSE`](LICENSE). Files derived from QMK keep their `GPL-2.0-or-later` headers and `socd_cleaner.c` / `socd_cleaner.h` are Apache-2.0; both combine into a GPL-3.0 distribution.
 
 ## Using VIA
 
@@ -222,7 +255,7 @@ This file describes the keyboard to VIA. It is separate from the keymap stored i
 
 - `vendorId` and `productId` must continue to match the firmware USB ID (`342d:e484`) unless the firmware is deliberately changed at the same time.
 - `matrix.rows`, `matrix.cols`, and the matrix coordinates in `layouts.keymap` must match the firmware's physical switch matrix.
-- `customKeycodes` must stay in the same order as the corresponding QMK custom/user keycodes. The current custom entry is `SOCD Toggle`.
+- `customKeycodes` must stay in the same order as the firmware's custom keycodes, which start at `QK_KB_0` in `keymaps/via/keymap.c`. Entry 0 is `SOCD Toggle`. VIA sends `QK_KB_0` for the first entry, so a keymap that starts its custom keycodes at `SAFE_RANGE` would leave the VIA button doing nothing.
 - `menus` must match features actually implemented by the firmware; the current definition exposes RGB Matrix controls.
 - the physical key arrangement is stored in `layouts.keymap` as KLE-style data.
 
