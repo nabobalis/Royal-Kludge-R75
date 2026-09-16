@@ -31,11 +31,20 @@
 #define RGB_MATRIX_FRAMEBUFFER_EFFECTS
 #define RGB_MATRIX_KEYPRESSES
 #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
-#define RGB_MATRIX_DEFAULT_SAT 0
-// Boot brightness, not a ceiling. QMK applies the CIE 1931 curve to this value,
-// so 211 is a 62% PWM duty: all 80 LEDs at white then draw roughly 470 mA, just
-// inside the 500 mA this firmware declares in its USB descriptor. Brightness-up
-// still reaches 255, which is full drive and about 700 mA. That is fine on a
-// desktop port but can trip a bus-powered hub, KVM or front-panel header, where
-// the symptom is flicker or a reconnect loop rather than a clean failure.
-#define RGB_MATRIX_DEFAULT_VAL 211
+
+// Deep green. Hue 90 of 255 is about 127 degrees, green with a little depth so
+// it does not read as neon lime. Saturation is left at QMK's default of 255:
+// fully saturated, so only the green channel is driven and the array pulls
+// roughly a third of what the old white default did. Do not set SAT explicitly,
+// qmk lint --strict rejects redefining a value that already is the default.
+#define RGB_MATRIX_DEFAULT_HUE 90
+// Boot brightness, not a ceiling; brightness-up still reaches 255.
+//
+// Current tracks the number of channels lit, not the colour. A fully saturated
+// primary drives one channel, so even at 255 the array pulls about 200 mA and
+// the board stays near 300 mA against the 500 mA declared in its USB
+// descriptor. White drives all three and is the only case that overruns it:
+// roughly 700 mA at 255, fine on a desktop port but able to trip a bus-powered
+// hub or front-panel header, where the symptom is flicker or a reconnect loop.
+// QMK applies the CIE 1931 curve here, so 150 is a 27% duty, not 59%.
+#define RGB_MATRIX_DEFAULT_VAL 150
