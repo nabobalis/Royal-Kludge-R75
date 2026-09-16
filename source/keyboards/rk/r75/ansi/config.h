@@ -32,12 +32,13 @@
 #define RGB_MATRIX_KEYPRESSES
 #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
 
-// Deep green. Hue 90 of 255 is about 127 degrees, green with a little depth so
-// it does not read as neon lime. Saturation is left at QMK's default of 255:
-// fully saturated, so only the green channel is driven and the array pulls
-// roughly a third of what the old white default did. Do not set SAT explicitly,
-// qmk lint --strict rejects redefining a value that already is the default.
-#define RGB_MATRIX_DEFAULT_HUE 90
+// British racing green. Hue 109 of 255 is about 154 degrees; with the default
+// saturation of 255 and the value below, QMK's conversion lands on #004225
+// exactly. Saturation is deliberately not defined: 255 is already the default
+// and qmk lint --strict rejects redefining a value that is already the default.
+// Saturated means one channel carries most of the load, so the array pulls a
+// fraction of what the old white default did.
+#define RGB_MATRIX_DEFAULT_HUE 109
 // Boot brightness, not a ceiling; brightness-up still reaches 255.
 //
 // Current tracks the number of channels lit, not the colour. A fully saturated
@@ -46,5 +47,5 @@
 // descriptor. White drives all three and is the only case that overruns it:
 // roughly 700 mA at 255, fine on a desktop port but able to trip a bus-powered
 // hub or front-panel header, where the symptom is flicker or a reconnect loop.
-// QMK applies the CIE 1931 curve here, so 150 is a 27% duty, not 59%.
-#define RGB_MATRIX_DEFAULT_VAL 150
+// QMK applies the CIE 1931 curve here, so 147 is a 26% duty, not 58%.
+#define RGB_MATRIX_DEFAULT_VAL 147

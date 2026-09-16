@@ -77,16 +77,20 @@ The destructive actions use triple-tap protection. The three taps must each fall
 
 Toggle: hold `Fn`, then press `N`.
 
-The top number row sends keypad keycodes rather than normal number-row keycodes:
+An embedded keypad sits under the right hand, in the usual three-by-three
+arrangement:
 
-| Physical key | Keypad output |
+| Physical keys | Keypad output |
 | --- | --- |
-| 1–9 | Keypad 1–9 |
-| 0 | Keypad 0 |
-| - | Keypad Minus |
-| = | Keypad Plus |
+| U, I, O | 7, 8, 9 |
+| J, K, L | 4, 5, 6 |
+| M, `,`, `.` | 1, 2, 3 |
+| Space | 0 |
+| `/` | Decimal point |
 
-All other keys remain transparent to the normal layout. Repeat `Fn` + `N` to turn the layer off.
+The number row is untouched and keeps sending ordinary digits. All other keys
+remain transparent to the normal layout. Repeat `Fn` + `N` to turn the layer
+off; `N` is deliberately left unmapped here so that still works.
 
 Turning the layer on also switches the host's Num Lock on if it was off, because keypad keycodes act as navigation keys otherwise. Num Lock is left on when the layer is turned off.
 
@@ -102,4 +106,4 @@ When a non-base layer is active, unused keys are turned off and only keys with a
 - `N` is green for Numpad toggle.
 - `Right Alt` is magenta for Maintenance access.
 - Maintenance lights only `Q` red and `Z` purple.
-- Numpad number-row keys are green when host Num Lock is on and amber when it is off.
+- Numpad keypad keys are green when host Num Lock is on and amber when it is off.

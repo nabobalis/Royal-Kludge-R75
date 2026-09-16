@@ -69,10 +69,12 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         highlight_fn_keys(led_min, led_max);
     } else if (layer_state_is(_NUMPAD)) {
         clear_led_range(led_min, led_max);
+        // U I O, J K L, M , . plus / for the decimal point and Space for zero.
+        static const uint8_t numpad_leds[] = {42, 41, 40, 57, 58, 59, 68, 67, 66, 65, 79};
         uint8_t r = host_leds.num_lock ? 0 : 0xFF;
         uint8_t g = host_leds.num_lock ? 0xFF : 0x60;
-        for (uint8_t i = 23; i <= 34; i++) {
-            set_indicator_color(led_min, led_max, i, r, g, 0);
+        for (uint8_t i = 0; i < sizeof(numpad_leds); i++) {
+            set_indicator_color(led_min, led_max, numpad_leds[i], r, g, 0);
         }
     } else {
         bool effects_hidden = rgb_matrix_get_flags() == LED_FLAG_INDICATOR;
