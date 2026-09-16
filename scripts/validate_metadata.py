@@ -22,6 +22,26 @@ assert len(keyboard["matrix_pins"]["cols"]) == via["matrix"]["cols"], (
     "matrix column mismatch"
 )
 
+# Every physical key must appear exactly once in the VIA definition, at a matrix
+# position the firmware actually scans. A VIA key at a position missing from
+# LAYOUT silently edits a switch that can never fire.
+kb_positions = {
+    f"{key['matrix'][0]},{key['matrix'][1]}"
+    for key in keyboard["layouts"]["LAYOUT"]["layout"]
+}
+via_positions = [
+    key.split("\n")[0]
+    for row in via["layouts"]["keymap"]
+    for key in row
+    if isinstance(key, str)
+]
+assert len(via_positions) == len(set(via_positions)), "duplicate VIA key positions"
+assert set(via_positions) == kb_positions, (
+    f"VIA/LAYOUT position mismatch: "
+    f"only in VIA {sorted(set(via_positions) - kb_positions)}, "
+    f"only in keyboard.json {sorted(kb_positions - set(via_positions))}"
+)
+
 print(
-    "Metadata validation passed: QMK default 4 VIA layers, matching USB IDs and matrix dimensions."
+    "Metadata validation passed: QMK default 4 VIA layers, matching USB IDs, matrix dimensions and key positions."
 )
