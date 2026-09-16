@@ -12,9 +12,8 @@ Standard ANSI/US Windows layout.
 - Encoder: volume down / volume up
 - Encoder press (top-right key): Mute
 - SOCD cleaner: W/S and A/D use last-input priority
-- Caps Lock: the Caps key is amber while host Caps Lock is active
+- Caps Lock: the Caps key goes dark while host Caps Lock is active, and the dedicated Caps Lock LED lights as usual
 - Caps Word: the Caps key is white while Caps Word is active
-- Scroll Lock: the Delete key is amber while host Scroll Lock is active
 
 ## Layer 1 — Fn
 
@@ -35,7 +34,7 @@ Access: hold `Fn`.
 | F10 | Mute |
 | F11 | Volume Down |
 | F12 | Volume Up |
-| Delete | Scroll Lock |
+| Delete | Scroll Lock, no indicator since macOS does not report it |
 | Caps Lock | Toggle Caps Word |
 | Backspace | Previous RGB Matrix mode |
 | Home | Print Screen |
@@ -95,8 +94,8 @@ Turning the layer on also switches the host's Num Lock on if it was off, because
 
 When a non-base layer is active, unused keys are turned off and only keys with actions on that layer are illuminated.
 
-- Base: Caps is amber while host Caps Lock is active; Delete is amber while host Scroll Lock is active.
-- Fn media/system hotkeys are orange; Delete changes to amber while Scroll Lock is active.
+- Base: Caps goes dark while host Caps Lock is active. With RGB effects hidden by `Fn` + `Esc` the whole board is already dark, so Caps turns amber instead.
+- Fn media/system hotkeys are orange.
 - Fn RGB controls, including Esc and Backspace, are cyan.
 - `T` is green while SOCD cleaning is enabled and red while it is disabled.
 - `Caps Lock` is white for the Caps Word toggle.

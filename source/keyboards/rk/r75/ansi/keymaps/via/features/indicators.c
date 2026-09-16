@@ -29,15 +29,11 @@ static void set_indicator_color(uint8_t led_min, uint8_t led_max, uint8_t index,
     }
 }
 
-static void highlight_fn_keys(uint8_t led_min, uint8_t led_max, led_t host_leds) {
+static void highlight_fn_keys(uint8_t led_min, uint8_t led_max) {
     // F1-F12, Delete, Home, Page Up and Page Down.
     for (uint8_t i = 5; i <= 20; i++) {
         set_indicator_color(led_min, led_max, i, 0xC0, 0x3D, 0x00);
     }
-    if (host_leds.scroll_lock) {
-        set_indicator_color(led_min, led_max, 8, 0xFF, 0xA0, 0x00); // Delete: Scroll Lock active
-    }
-
     // RGB controls: Esc, Backspace, arrows, [, ], backslash, ; and '.
     set_indicator_color(led_min, led_max, 2, 0, 255, 255);
     set_indicator_color(led_min, led_max, 3, 0, 255, 255);
@@ -70,7 +66,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         set_indicator_color(led_min, led_max, 74, 0x7A, 0x00, 0xFF); // Z: EEPROM clear
     } else if (layer_state_is(_FN)) {
         clear_led_range(led_min, led_max);
-        highlight_fn_keys(led_min, led_max, host_leds);
+        highlight_fn_keys(led_min, led_max);
     } else if (layer_state_is(_NUMPAD)) {
         clear_led_range(led_min, led_max);
         uint8_t r = host_leds.num_lock ? 0 : 0xFF;
@@ -79,16 +75,22 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
             set_indicator_color(led_min, led_max, i, r, g, 0);
         }
     } else {
-        if (rgb_matrix_get_flags() == LED_FLAG_INDICATOR) {
+        bool effects_hidden = rgb_matrix_get_flags() == LED_FLAG_INDICATOR;
+        if (effects_hidden) {
             clear_led_range(led_min, led_max);
         }
         if (host_leds.caps_lock) {
-            set_indicator_color(led_min, led_max, 50, 0xFF, 0xA0, 0x00); // Caps Lock
+            // Caps Lock reads as a hole punched in the lit matrix. The dedicated
+            // Caps LED on C4 signals it too, so nothing is lost by going dark.
+            // With effects hidden the board is already dark and an unlit key
+            // would say nothing, so fall back to amber there.
+            if (effects_hidden) {
+                set_indicator_color(led_min, led_max, 50, 0xFF, 0xA0, 0x00);
+            } else {
+                set_indicator_color(led_min, led_max, 50, 0, 0, 0);
+            }
         } else if (is_caps_word_on()) {
             set_indicator_color(led_min, led_max, 50, 0xFF, 0xFF, 0xFF); // Caps Word
-        }
-        if (host_leds.scroll_lock) {
-            set_indicator_color(led_min, led_max, 8, 0xFF, 0xA0, 0x00); // Delete: Scroll Lock
         }
     }
 
