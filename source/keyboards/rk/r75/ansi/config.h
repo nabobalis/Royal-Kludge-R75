@@ -20,4 +20,10 @@
 #define RGB_MATRIX_KEYPRESSES
 #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
 #define RGB_MATRIX_DEFAULT_SAT 0
-#define RGB_MATRIX_DEFAULT_VAL 180
+// Boot brightness, not a ceiling. QMK applies the CIE 1931 curve to this value,
+// so 211 is a 62% PWM duty: all 80 LEDs at white then draw roughly 470 mA, just
+// inside the 500 mA this firmware declares in its USB descriptor. Brightness-up
+// still reaches 255, which is full drive and about 700 mA. That is fine on a
+// desktop port but can trip a bus-powered hub, KVM or front-panel header, where
+// the symptom is flicker or a reconnect loop rather than a clean failure.
+#define RGB_MATRIX_DEFAULT_VAL 211

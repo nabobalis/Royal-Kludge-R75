@@ -40,7 +40,6 @@
     },
     "rgb_matrix": {
         "sleep": true,
-        "max_brightness": 180,
         "animations": {
             "alphas_mods": true,
             "band_pinwheel_sat": true,
