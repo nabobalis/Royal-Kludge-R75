@@ -59,7 +59,7 @@ RGB lighting state, mode, hue, saturation, brightness, and animation speed are s
 
 `Fn` + `Esc` switches the effect layer off and leaves the indicators lit; it does not disable the RGB matrix. Selecting **All Off** in VIA's Lighting menu does disable the matrix, which also silences the Caps Lock, Scroll Lock and layer indicators. Neither control undoes the other, so if the keys stay dark after `Fn` + `Esc`, check that VIA is not set to **All Off**.
 
-Toggling SOCD clears the cleaner's record of which keys are held, so it always restarts from an unambiguous state. A key you were already holding when you toggled is picked up again the next time you press it. The setting is written to EEPROM, so it survives unplugging; clearing EEPROM restores it to enabled.
+Toggling SOCD releases W/A/S/D and clears the cleaner's record of which keys are held. If you were holding one of those keys, release and press it again to resume movement. Other held keys are unaffected. The setting is written to EEPROM, so it survives unplugging; clearing EEPROM restores it to enabled.
 
 Caps Word capitalises a single word and switches itself off at the next space or punctuation. The Caps key glows white while it is active.
 

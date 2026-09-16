@@ -149,10 +149,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     if (keycode == SOCD_TOG && record->event.pressed) {
         socd_cleaner_enabled = !socd_cleaner_enabled;
-        // Releases are not tracked while the cleaner is off, so stale held state
-        // would make the next opposing press re-add a key that is not held.
+        // Reset the report along with held state so an untracked key cannot
+        // remain pressed when cleaning resumes. Leave unrelated keys alone.
+        del_key(socd_v.keys[0]);
+        del_key(socd_v.keys[1]);
+        del_key(socd_h.keys[0]);
+        del_key(socd_h.keys[1]);
         socd_v.held[0] = socd_v.held[1] = false;
         socd_h.held[0] = socd_h.held[1] = false;
+        send_keyboard_report();
         user_config.magic        = USER_CONFIG_MAGIC;
         user_config.socd_enabled = socd_cleaner_enabled;
         eeconfig_update_user(user_config.raw);
