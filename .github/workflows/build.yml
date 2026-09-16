@@ -42,7 +42,7 @@ jobs:
           sudo apt-get install --yes gcc-arm-none-eabi
 
       - name: Install QMK CLI
-        run: python3 -m pip install --user --require-hashes -r r75/.github/ci-requirements.txt
+        run: python3 -m pip install --user --require-hashes -r r75/.github/requirements.txt
 
       - name: Install keyboard files
         run: |
@@ -54,7 +54,13 @@ jobs:
         # QMK upstream intentionally rejects in-tree keymaps named "via";
         # this repository is an external overlay, so lint the keyboard/default
         # keymap and validate the VIA keymap by compiling it below.
-        run: ~/.local/bin/qmk lint -kb rk/r75/ansi -km default
+        run: ~/.local/bin/qmk lint --strict -kb rk/r75/ansi -km default
+
+      - name: Compile default keymap
+        working-directory: qmk_firmware
+        # Not shipped, but it must keep building: lint alone does not catch
+        # a keymap that no longer compiles.
+        run: ~/.local/bin/qmk compile -j 0 -kb rk/r75/ansi -km default
 
       - name: Build firmware
         working-directory: qmk_firmware
@@ -66,5 +72,5 @@ jobs:
           name: royal-kludge-r75-ansi
           if-no-files-found: error
           path: |
-            qmk_firmware/*.bin
-            qmk_firmware/*.hex
+            qmk_firmware/rk_r75_ansi_via.bin
+            qmk_firmware/rk_r75_ansi_via.hex
