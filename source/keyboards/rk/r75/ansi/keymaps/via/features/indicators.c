@@ -1,3 +1,4 @@
+#include "caps_word.h"
 #include "color.h"
 #include "quantum.h"
 #include "rgb_matrix.h"
@@ -55,8 +56,9 @@ static void highlight_fn_keys(uint8_t led_min, uint8_t led_max, led_t host_leds)
     } else {
         set_indicator_color(led_min, led_max, 44, 255, 0, 0); // T: SOCD disabled
     }
-    set_indicator_color(led_min, led_max, 69, 0, 255, 0);  // N: toggle Numpad
-    set_indicator_color(led_min, led_max, 0, 255, 0, 255); // Right Alt: Maintenance
+    set_indicator_color(led_min, led_max, 69, 0, 255, 0);      // N: toggle Numpad
+    set_indicator_color(led_min, led_max, 0, 255, 0, 255);     // Right Alt: Maintenance
+    set_indicator_color(led_min, led_max, 50, 255, 255, 255);  // Caps: toggle Caps Word
 }
 
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
@@ -82,6 +84,8 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         }
         if (host_leds.caps_lock) {
             set_indicator_color(led_min, led_max, 50, 0xFF, 0xA0, 0x00); // Caps Lock
+        } else if (is_caps_word_on()) {
+            set_indicator_color(led_min, led_max, 50, 0xFF, 0xFF, 0xFF); // Caps Word
         }
         if (host_leds.scroll_lock) {
             set_indicator_color(led_min, led_max, 8, 0xFF, 0xA0, 0x00); // Delete: Scroll Lock

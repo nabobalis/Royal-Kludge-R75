@@ -2,7 +2,7 @@
 
 The VIA keymap has four firmware layers. Keys not listed below are transparent and fall through to the next active lower layer.
 
-NKRO is enforced on by the firmware and has no key-accessible off/toggle action. SOCD cleaning is enabled at boot and may be toggled at runtime with `Fn` + `T`.
+NKRO is enforced on by the firmware and has no key-accessible off/toggle action. SOCD cleaning is toggled with `Fn` + `T` and the setting is remembered across power cycles.
 
 ## Layer 0 — Base
 
@@ -13,6 +13,7 @@ Standard ANSI/US Windows layout.
 - Encoder press (top-right key): Mute
 - SOCD cleaner: W/S and A/D use last-input priority
 - Caps Lock: the Caps key is amber while host Caps Lock is active
+- Caps Word: the Caps key is white while Caps Word is active
 - Scroll Lock: the Delete key is amber while host Scroll Lock is active
 
 ## Layer 1 — Fn
@@ -35,9 +36,10 @@ Access: hold `Fn`.
 | F11 | Volume Down |
 | F12 | Volume Up |
 | Delete | Scroll Lock |
+| Caps Lock | Toggle Caps Word |
 | Backspace | Previous RGB Matrix mode |
 | Home | Print Screen |
-| T | Toggle SOCD cleaning for the current boot session |
+| T | Toggle SOCD cleaning, saved to EEPROM |
 | [ | RGB hue down |
 | ] | RGB hue up |
 | Backslash | Next RGB Matrix mode |
@@ -57,7 +59,9 @@ RGB lighting state, mode, hue, saturation, brightness, and animation speed are s
 
 `Fn` + `Esc` switches the effect layer off and leaves the indicators lit; it does not disable the RGB matrix. Selecting **All Off** in VIA's Lighting menu does disable the matrix, which also silences the Caps Lock, Scroll Lock and layer indicators. Neither control undoes the other, so if the keys stay dark after `Fn` + `Esc`, check that VIA is not set to **All Off**.
 
-Toggling SOCD clears the cleaner's record of which keys are held, so it always restarts from an unambiguous state. A key you were already holding when you toggled is picked up again the next time you press it.
+Toggling SOCD clears the cleaner's record of which keys are held, so it always restarts from an unambiguous state. A key you were already holding when you toggled is picked up again the next time you press it. The setting is written to EEPROM, so it survives unplugging; clearing EEPROM restores it to enabled.
+
+Caps Word capitalises a single word and switches itself off at the next space or punctuation. The Caps key glows white while it is active.
 
 ## Layer 2 — Maintenance
 
@@ -85,6 +89,8 @@ The top number row sends keypad keycodes rather than normal number-row keycodes:
 
 All other keys remain transparent to the normal layout. Repeat `Fn` + `N` to turn the layer off.
 
+Turning the layer on also switches the host's Num Lock on if it was off, because keypad keycodes act as navigation keys otherwise. Num Lock is left on when the layer is turned off.
+
 ## RGB layer indicators
 
 When a non-base layer is active, unused keys are turned off and only keys with actions on that layer are illuminated.
@@ -93,6 +99,7 @@ When a non-base layer is active, unused keys are turned off and only keys with a
 - Fn media/system hotkeys are orange; Delete changes to amber while Scroll Lock is active.
 - Fn RGB controls, including Esc and Backspace, are cyan.
 - `T` is green while SOCD cleaning is enabled and red while it is disabled.
+- `Caps Lock` is white for the Caps Word toggle.
 - `N` is green for Numpad toggle.
 - `Right Alt` is magenta for Maintenance access.
 - Maintenance lights only `Q` red and `Z` purple.

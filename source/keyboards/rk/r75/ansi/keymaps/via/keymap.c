@@ -28,6 +28,29 @@ tap_dance_action_t tap_dance_actions[] = {
     [TD_CLEAR] = ACTION_TAP_DANCE_FN(safe_clear),
 };
 
+// SOCD cleaning is remembered across power cycles. The magic byte distinguishes
+// "written by this firmware" from a zeroed or foreign EEPROM word, which would
+// otherwise read back as "disabled" and silently flip the default.
+#define USER_CONFIG_MAGIC 0x52
+
+typedef union {
+    uint32_t raw;
+    struct {
+        uint8_t magic : 8;
+        bool    socd_enabled : 1;
+    };
+} user_config_t;
+
+static user_config_t user_config;
+
+// Called by QMK whenever EEPROM is cleared, including the Fn + Right Alt, Z path.
+void eeconfig_init_user(void) {
+    user_config.raw          = 0;
+    user_config.magic        = USER_CONFIG_MAGIC;
+    user_config.socd_enabled = true;
+    eeconfig_update_user(user_config.raw);
+}
+
 // NKRO is a fixed firmware policy for this keymap. Persist it once if older
 // firmware left an NKRO-off value in EEPROM; subsequent boots require no write.
 void keyboard_post_init_user(void) {
@@ -35,6 +58,12 @@ void keyboard_post_init_user(void) {
         keymap_config.nkro = true;
         eeconfig_update_keymap(&keymap_config);
     }
+
+    user_config.raw = eeconfig_read_user();
+    if (user_config.magic != USER_CONFIG_MAGIC) {
+        eeconfig_init_user();
+    }
+    socd_cleaner_enabled = user_config.socd_enabled;
 }
 
 // clang-format off
@@ -52,7 +81,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         RM_TOGG,  KC_MYCM,  KC_WHOM,  KC_MAIL,  KC_CALC,  KC_MSEL,  KC_MSTP,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  KC_SCRL,  _______,
         _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_PREV,  KC_PSCR,
         _______,  _______,  _______,  _______,  _______,  SOCD_TOG, _______,  _______,  _______,  _______,  _______,  RM_HUED,  RM_HUEU,  RM_NEXT,  KC_PAUSE,
-        _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_SATD,  RM_SATU,            _______,  KC_END,
+        CW_TOGG,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_SATD,  RM_SATU,            _______,  KC_END,
         _______,  _______,  _______,  _______,  _______,  _______,  TG(_NUMPAD), _______, _______, _______,  _______,  _______,            RM_VALU,
         _______,  _______,  _______,                      _______,                                 MO(_MAINT), _______,           RM_SPDD,  RM_VALD,  RM_SPDU
     ),
@@ -109,12 +138,24 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return false;
     }
 
+    // Keypad keycodes arrive at the host as navigation keys when Num Lock is
+    // off, so switch it on as the Numpad layer turns on.
+    if (keycode == TG(_NUMPAD) && record->event.pressed) {
+        if (!layer_state_is(_NUMPAD) && !host_keyboard_led_state().num_lock) {
+            tap_code(KC_NUM);
+        }
+        return true;
+    }
+
     if (keycode == SOCD_TOG && record->event.pressed) {
         socd_cleaner_enabled = !socd_cleaner_enabled;
         // Releases are not tracked while the cleaner is off, so stale held state
         // would make the next opposing press re-add a key that is not held.
         socd_v.held[0] = socd_v.held[1] = false;
         socd_h.held[0] = socd_h.held[1] = false;
+        user_config.magic        = USER_CONFIG_MAGIC;
+        user_config.socd_enabled = socd_cleaner_enabled;
+        eeconfig_update_user(user_config.raw);
         return false;
     }
 

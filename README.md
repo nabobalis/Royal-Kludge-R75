@@ -12,7 +12,9 @@ This repository supports the ANSI/US layout only. ISO variants and OpenRGB/Signa
 - Rotary encoder support
 - NKRO enforced on with no key-accessible off/toggle action
 - Standard QMK RGB Matrix effects and layer/lock indicators
-- SOCD cleaning for W/S and A/D using last-input priority
+- SOCD cleaning for W/S and A/D using last-input priority, remembered across power cycles
+- Caps Word on `Fn` + `Caps Lock`
+- Numpad layer that switches the host's Num Lock on with it
 - Protected bootloader reset and EEPROM clear actions
 
 USB VID:PID: `342d:e484`.
