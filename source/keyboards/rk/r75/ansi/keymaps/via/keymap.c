@@ -17,8 +17,10 @@ enum tap_dance_keys {
     TD_CLEAR,
 };
 
+// QK_KB_0 is what VIA sends for customKeycodes[0]; SAFE_RANGE (QK_USER) is not.
+// Keep this aligned with "customKeycodes" in layouts/VIA Layout.json.
 enum custom_keycodes {
-    SOCD_TOG = SAFE_RANGE,
+    SOCD_TOG = QK_KB_0,
 };
 
 tap_dance_action_t tap_dance_actions[] = {
@@ -109,6 +111,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     if (keycode == SOCD_TOG && record->event.pressed) {
         socd_cleaner_enabled = !socd_cleaner_enabled;
+        // Releases are not tracked while the cleaner is off, so stale held state
+        // would make the next opposing press re-add a key that is not held.
+        socd_v.held[0] = socd_v.held[1] = false;
+        socd_h.held[0] = socd_h.held[1] = false;
         return false;
     }
 

@@ -22,4 +22,4 @@ The VIA keymap protects destructive actions behind a momentary Maintenance layer
 - Hold `Fn` + `Right Alt`, then triple-tap `Q` to enter the reset/bootloader path.
 - Hold `Fn` + `Right Alt`, then triple-tap `Z` to clear EEPROM and reset.
 
-The hardware reset switch and QMK Bootmagic behavior remain available independently of the keymap.
+The hardware reset switch remains available independently of the keymap. QMK Bootmagic, holding `Esc` while connecting USB, also works but erases EEPROM before entering the bootloader, so VIA remaps and RGB settings are lost.

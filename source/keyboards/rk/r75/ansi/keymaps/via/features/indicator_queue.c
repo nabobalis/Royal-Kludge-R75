@@ -39,10 +39,13 @@ void process_indicator_queue(uint8_t led_min, uint8_t led_max) {
                 if (indicator_queue[i].times_to_flash == 0) {
                     indicator_queue[i].active      = false;
                     indicator_queue[i].last_update = 0;
+                    continue;
                 }
             }
 
-            if (indicator_queue[i].times_to_flash % 2) {
+            // times_to_flash counts down from an even number, so the even phase
+            // is the first one and must show the requested colour.
+            if (indicator_queue[i].times_to_flash % 2 == 0) {
                 INDICATOR_Q_MATRIX_SET_COLOR(indicator_queue[i]);
             } else {
                 rgb_led_t this_rgb_led = INDICATOR_Q_GET_RGB_LED(indicator_queue[i]);

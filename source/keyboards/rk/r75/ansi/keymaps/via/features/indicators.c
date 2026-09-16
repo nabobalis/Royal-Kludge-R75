@@ -8,13 +8,6 @@
 #include "indicator_queue.h"
 #include "socd_cleaner.h"
 
-void blink_arrows(void) {
-    indicator_enqueue(2, 200, 3, RGB_WHITE);  // Left
-    indicator_enqueue(3, 200, 3, RGB_WHITE);  // Down
-    indicator_enqueue(63, 200, 3, RGB_WHITE); // Up
-    indicator_enqueue(4, 200, 3, RGB_WHITE);  // Right
-}
-
 void blink_space(bool extended) {
     indicator_enqueue(79, 200, 3, RGB_WHITE);
     if (extended) {
