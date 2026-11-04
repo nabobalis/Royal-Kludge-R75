@@ -27,7 +27,7 @@ jobs:
       - name: Run prek checks
         # Pinned past v3.0.0: that release only carries checksums up to prek
         # 0.4.11 and silently skips verification for newer downloads.
-        uses: j178/prek-action@907d0d126a80d8ff83faa5bda2993408049c7c8d # main, knows prek 0.5.x
+        uses: j178/prek-action@72bdb87e1a02bc2b0b45f63a29d5e1ea7e0e68be # main, knows prek 0.5.x
         with:
           working-directory: r75
           prek-version: "0.5.0"
