@@ -125,7 +125,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case QK_MAGIC_TOGGLE_NKRO:
             return false;
         case QK_MAGIC_NKRO_ON:
-            keymap_config.nkro = true;
+            if (!keymap_config.nkro) {
+                keymap_config.nkro = true;
+                eeconfig_update_keymap(&keymap_config);
+            }
             return false;
         default:
             break;

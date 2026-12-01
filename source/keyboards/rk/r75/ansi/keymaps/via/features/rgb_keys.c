@@ -17,9 +17,6 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                         indicator_enqueue(0, 200, 3, INDICATOR_RGB_DARK_RED);  // Right Alt
                     } break;
                     default: {
-                        hsv_t current_hsv = rgb_matrix_get_hsv();
-                        rgb_t rgb = hsv_to_rgb(current_hsv);
-                        rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
                         rgb_matrix_set_flags(LED_FLAG_ALL);
                         blink_space(true);
                     } break;
@@ -42,6 +39,8 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     indicator_enqueue(4, 200, 4, INDICATOR_RGB_DARK_RED); // Right
                     indicator_enqueue(2, 200, 2, RGB_BLACK);              // Left
                     blink_space(false);
+                } else {
+                    indicator_enqueue(4, 150, 1, RGB_WHITE);
                 }
                 rgb_matrix_increase_speed();
             }
@@ -52,10 +51,10 @@ bool process_rgb_keys(uint16_t keycode, keyrecord_t *record) {
                     indicator_enqueue(4, 200, 2, RGB_BLACK);              // Right
                     indicator_enqueue(2, 200, 4, INDICATOR_RGB_DARK_RED); // Left
                     blink_space(false);
-                    rgb_matrix_set_speed(0);
                 } else {
-                    rgb_matrix_decrease_speed();
+                    indicator_enqueue(2, 150, 1, RGB_WHITE);
                 }
+                rgb_matrix_decrease_speed();
             }
             return false;
         case RM_HUEU:
