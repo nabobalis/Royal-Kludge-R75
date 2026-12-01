@@ -1,1 +1,4 @@
+# Python 3.12 is what the ubuntu-24.04 runner ships. After changing the qmk
+# version, regenerate the hashed requirements.txt with:
+#   uv pip compile --upgrade --generate-hashes --python-version 3.12 .github/requirements.in -o .github/requirements.txt
 qmk==1.2.0
