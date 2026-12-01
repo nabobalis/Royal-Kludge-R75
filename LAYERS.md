@@ -54,7 +54,7 @@ Access: hold `Fn`.
 | Right | RGB speed up |
 | Encoder | Media rewind / fast-forward |
 
-RGB lighting state, mode, hue, saturation, brightness, and animation speed are stored in EEPROM and survive power cycles. Clearing EEPROM restores the compiled RGB defaults. Brightness starts at 211 of 255. That is the brightest the 80 LEDs can run at white while staying inside the 500 mA the keyboard declares to the host. Brightness-up goes all the way to 255, which is full drive and roughly 700 mA; that is fine on a desktop or laptop port, but on a bus-powered hub, KVM or front-panel header it can show up as flicker or a disconnect loop. Turn it back down if that happens.
+RGB lighting state, mode, hue, saturation, brightness, and animation speed are stored in EEPROM and survive power cycles. Clearing EEPROM restores the compiled RGB defaults: solid British racing green (hue 109, brightness 147 of 255, about a 26% duty under QMK's CIE 1931 curve). Brightness-up goes all the way to 255. Current follows how many LED channels a colour lights: at 255 a pure red, green or blue stays around 300 mA, the default green around 400 mA, and white, which drives all three channels, roughly 700 mA. That is fine on a desktop or laptop port, but on a bus-powered hub, KVM or front-panel header it can show up as flicker or a disconnect loop. Turn it back down if that happens.
 
 `Fn` + `Esc` switches the effect layer off and leaves the indicators lit; it does not disable the RGB matrix. Selecting **All Off** in VIA's Lighting menu does disable the matrix, which also silences the Caps Lock, Scroll Lock and layer indicators. Neither control undoes the other, so if the keys stay dark after `Fn` + `Esc`, check that VIA is not set to **All Off**.
 
