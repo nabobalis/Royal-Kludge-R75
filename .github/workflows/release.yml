@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # Both needed to sign and store the build provenance attestation.
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -63,6 +66,15 @@ jobs:
           cp "r75/layouts/VIA Layout.json" dist/rk_r75_ansi_via.json
           cd dist
           sha256sum rk_r75_ansi_via.bin rk_r75_ansi_via.json > SHA256SUMS.txt
+
+      # Lets a downloaded binary be checked with:
+      #   gh attestation verify rk_r75_ansi_via.bin -R nabobalis/Royal-Kludge-R75
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/rk_r75_ansi_via.bin
+            dist/rk_r75_ansi_via.json
 
       - name: Publish GitHub release
         env:
