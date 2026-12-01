@@ -5,15 +5,17 @@ on:
     tags:
       - "v*"
 
-permissions:
-  contents: write
-  # Both needed to sign and store the build provenance attestation.
-  id-token: write
-  attestations: write
+# Nothing by default; each job asks for what it needs.
+permissions: {}
 
 jobs:
-  release:
+  # Runs every third-party input (QMK, the Python packages, the toolchain) with
+  # a read-only token and no signing identity, so a compromised build can only
+  # spoil its own output, not publish or sign anything else.
+  build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout firmware
@@ -66,6 +68,31 @@ jobs:
           cp "r75/layouts/VIA Layout.json" dist/rk_r75_ansi_via.json
           cd dist
           sha256sum rk_r75_ansi_via.bin rk_r75_ansi_via.json > SHA256SUMS.txt
+
+      - name: Upload release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only GitHub's own actions and the preinstalled gh CLI run here.
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      # Both needed to sign and store the build provenance attestation.
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Download release files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: dist
 
       # Lets a downloaded binary be checked with:
       #   gh attestation verify rk_r75_ansi_via.bin -R nabobalis/Royal-Kludge-R75
