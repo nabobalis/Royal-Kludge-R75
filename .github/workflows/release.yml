@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: qmk/qmk_firmware
-          ref: 08c662f286ddfd12a985f57b584b02eca5af0ae6
+          ref: 261e936c14c7b732a2fd6c9bd2a5ac4f405a987f
           submodules: recursive
           path: qmk_firmware
           persist-credentials: false
