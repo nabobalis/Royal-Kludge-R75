@@ -75,7 +75,6 @@ jobs:
           name: release-files
           path: dist/
           if-no-files-found: error
-          retention-days: 1
 
   # Only GitHub's own actions and the preinstalled gh CLI run here.
   publish:
